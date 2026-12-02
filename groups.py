@@ -1,0 +1,55 @@
+V=['a','e','i','o','u']
+
+C=['b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 't', 'v', 'w', 'x', 'y', 'z', 'đ', 'ğ', 'ĝ', 'ġ', 'ħ', 'ꝁ', 'ş', 'ŧ', 'ḍ', 'ṣ', 'ṭ']
+
+PERSONS=["eene","enti","húe","híe","aħne","entoume","houme"]
+
+RAA=[['riit','riit','raa','raat','riine','riito','raao'],['nra','tra','yra','tra','nraao','traao','yraao'],['raa','raao']]
+
+JEE=[['jiit','jiit','jee','jeet','jiine','jiito','jeeo'],['nji','tji','yji','tji','njiio','tjiio','yjiio','yjiio'],['iije','iijeeo']]
+
+BEE=[['biit','biit','bee','beet','biine','biito','beeo'],['neebe','teebe','yeebe','teebe','neebeo','teebeo','yeebeo'],['ebee','ebeeo']]
+
+KLEE=[['kliit','kliit','klee','kleet','kliine','kliito','kleeo'],['neekel','teekel','yeekel','teekel','neeklo','teeklo','yeeklo'],['koul','koulo']]
+
+ꝀĐEE=[['ꝁđiit','ꝁđiit','ꝁđee','ꝁđeet','ꝁđiine','ꝁđiito','ꝁđeeo'],['neeꝁeđ','teeꝁeđ','yeeꝁeđ','teeꝁeđ','neeꝁđo','teeꝁđo','yeeꝁđo'],['ꝁouđ','ꝁouđo']]
+
+WQOF=[['wqoft','wqoft','wqof','woqfet','wqofne','wqofto','woqfo'],['neeqef','teeqef','yeeqef','teeqef','neeqfo','teeqfo','yeeqfo'],['eeqef','eeqfo']]
+
+f={"klee":KLEE,"ꝁđee":ꝀĐEE,"raa":RAA,"jee":JEE, "wqof":WQOF}
+
+fp={'raa':'traa', 'jee':'tjee'}
+
+g={"oa":('o','aa'),"oi":('o','ii'),'ee':('e','ee'),'o':('o','ou'),'e':('e','ii')}
+
+irregulars = ["klee","ꝁđee","raa","bee","jee","wqof"]
+
+characterize = lambda verb : ''.join(['C' if i in C else 'V' for i in verb])
+ 
+def group(verb, override = False): #str -> str
+    verb = verb.lower()
+
+    #irregular verbs
+    if verb in irregulars: return verb.upper()
+
+    #passive and estimative verb classifications
+    if not override:
+        if verb[0:3] == "sta" and group(verb[3:]):
+            return 'E' + group(verb[3:])
+        elif verb[0:2] == "st" and group(verb[2:]):
+            return 'E' + group(verb[2:])
+        elif verb[0:2] == "te" and group(verb[2:]):
+            return 'P' + group(verb[2:])
+        elif verb[0] == 't' and group(verb[1:]):
+            return 'P' + group(verb[1:])
+    
+    #regular 1 to 7 groups + CtCVV
+    c = characterize(verb)
+    if len(verb) == 4 or c == "CCCVV":
+        return c #CCCVV included
+    elif len(verb)>4:
+        if c[-2:] == 'CV': #CV, CVC,VVC
+            return 'V1'
+        elif c[-3:] == 'CVC':
+            return 'V2'
+        elif c[-3:] == 'VVC': return 'V3'
