@@ -20,7 +20,11 @@ f={"klee":KLEE,"ꝁđee":ꝀĐEE,"raa":RAA,"jee":JEE, "wqof":WQOF, "bee":BEE}
 
 fp={'raa':'traa', 'jee':'tjee'}
 
+fc={'raa':'warra','jee':'jayye','klee':'wakkel','ꝁđee':'waꝁꝁeđ'}
+
 g={"oa":('o','aa'),"oi":('o','ii'),'ee':('e','ee'),'ou':('o','ou'),'ei':('e','ii')}
+
+gc={"oa":'w',"oi":'y','ee':'y','ou':'w','ei':'y'}
 
 irregulars = ["klee","ꝁđee","raa","bee","jee","wqof"]
 
@@ -33,23 +37,28 @@ def group(verb, override = False): #str -> str
     if verb in irregulars: return verb.upper()
 
     #passive and estimative verb classifications
+
+    #loop takes place when there is no override, when a verb starts with t or st
+    #and is NEITHER passive or estimative, there is override and loop never takes place
     if not override:
-        if verb[0:3] == "sta" and group(verb[3:]):
-            return 'E' + group(verb[3:])
-        elif verb[0:2] == "st" and group(verb[2:]):
-            return 'E' + group(verb[2:])
-        elif verb[0:2] == "te" and group(verb[2:]):
-            return 'P' + group(verb[2:])
-        elif verb[0] == 't' and group(verb[1:]):
-            return 'P' + group(verb[1:])
-    
+        if verb[:3] == "sta":
+            if len(verb[3:]) == 3:
+                verb += verb[-1]
+            return 'E' + group(verb[3:], True)
+        elif verb[:2] == "st" and group(verb[2:], True):
+            return 'E' + group(verb[2:], True)
+        elif verb[:2] == "te" and group(verb[2:], True):
+            return 'P' + group(verb[2:], True)
+        else: # if verb[0] == 't' and group(verb[1:]):
+            return 'P' + group(verb[1:], True)
     #regular 1 to 7 groups + CtCVV
     c = characterize(verb)
     if len(verb) == 4 or c == "CCCVV":
         return c #CCCVV included
-    elif len(verb)>4:
-        if c[-2:] == 'CV': #CV, CVC,VVC
+    else: #CV, CVC,VVC
+        if c[-2:] == 'CV':
             return 'V1'
         elif c[-3:] == 'CVC':
             return 'V2'
         elif c[-3:] == 'VVC': return 'V3'
+        else: return "ERROR"

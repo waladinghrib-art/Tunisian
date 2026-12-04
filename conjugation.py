@@ -2,12 +2,18 @@ from groups import *
 
 Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['{s}','{r}o']]
 
+class VerbFormError(Exception):
+    pass
+
 def generate(verb, weak, override = False):
     if verb in f: return f[verb]
     gr = group(verb, override)
+
+    if gr == "ERROR": raise VerbFormError("Verb failed to be classified by module \"groups\"")
+
     p = q = r = s = t = u = v = verb
     e = 'e' if verb[0] in C and verb[1] in C else ''
-    if gr[:1] in {'E', 'P'}: 
+    if gr[0] in {'E', 'P'}: 
         (p, q, r, s, t, u, v) = ep_generate(verb, weak)
     
     elif len(verb) == 4:
@@ -24,7 +30,10 @@ def generate(verb, weak, override = False):
                 u = q = a + c + b + d + 'e' #metathesis
                 r = weak + a + b + d
                 s = weak + a + b + 'e' + d
-            case "CCVV":
+            case "CCVV" | "CCCVV":
+                if gr == "CCCVV":
+                    a, k, b, c, d = verb
+                    a+=k
                 x = 'a' if weak == 'a' else 'e'
                 t = p = a + b + "ii"
                 u = q = verb
@@ -36,14 +45,6 @@ def generate(verb, weak, override = False):
                 q = verb
                 t = p = a + wp + d
                 r = s = a + wnp + d
-    elif gr == "CCCVV":
-        a, k, b, c, d = verb
-        a+=k
-        x = 'a' if weak == 'a' else 'e'
-        t = p = a + b + "ii"
-        u = q = verb
-        r = x + a + b + weak*2
-        s = x + a + b + weak
     else:
         match gr:
             case "V1":
@@ -68,8 +69,6 @@ def generate(verb, weak, override = False):
                 u = q = verb
                 r = s = e + verb
     return p, q, r, s, t, u, v
-
-
 
 def ep_generate(verb, weak):
     # non-past : r, s
@@ -99,8 +98,8 @@ def ep_generate(verb, weak):
             r += r[-1]
         case "CVC":
             r = r[:-2] + r[-1] # CVC -> CC: gmal -> gml
+    print(generate(verb, weak))
     p, q, _, _, t, u, v = list(generate(verb, weak))
-
     p = prefix + p
     q = prefix + q
  #   r = prefix + r
@@ -124,11 +123,40 @@ def o_to_w (word):
 
 # --------- Main Functions -----------
 
-def conjugate(verb, weak, override = False):
+def conjugate(verb, weak, override = False): # str -> list
     if verb in f: return f[verb]
     p, q, r, s, t, u, v = generate(verb, weak, override)
     return [[o_to_w(i.format(p = p, q = q, r = r, s = s, t = t, u = u, v = v)) for i in j] for j in Common]
 
-def causative(verb): pass
+def causative(verb, weak, override = False): # str -> str
+    if verb in irregulars:
+        if verb in fc: return fc[verb]
+        else: raise VerbFormError("This irregular verb does not have a causative form")
+    gr = group(verb, override)
+    if len(verb) == 4: 
+        a, b, c, d = verb
+        match gr:
+            case "CVCC" | "CCVC":
+                if b in C:
+                    return f"{a}a{b*2}e{d}"
+                else:
+                    return f"{a}a{c*2}e{d}"
+            case "CCVV":
+                return f"{a}a{b*2}{c}"
+            case _:
+                return f"{a}a{gc[weak]*2}e{d}"
 
-def passive(verb): pass
+    else: raise VerbFormError("V1, V2, V3 and CtCVV are not assigned causative forms")
+
+def passive(verb):
+    e = 'e' if verb[0] in C and verb[1] in C else ''
+    return 't' + e  + verb
+
+def estimative(verb, override = False):
+    gr = group(verb, override)
+    a = 'a' if verb[0] in C and verb[1] in C else ''
+    return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
+
+print(group("nsee"))
+#print(generate("nsee", 'e'))
+#print(generate(passive("msee"), 'i'))

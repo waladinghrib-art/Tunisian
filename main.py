@@ -1,30 +1,84 @@
-from groups import group
+from conjugation import*
 
-
-
-print(group("sthee"))
-
-def generate(verb, weak): return []
+def get(L, number, person, gender = 'n', aspect = 0):
+    if person>1: person = 2
+    x = person + number - 2
+    if gender.lower()[0] == 'f': x = 3
+    if person == 2: x += 3
+    return L[aspect][x]
 
 class verb:
-    def __init__(self, verb, weak):
-        L = generate(verb, weak)
-        L=[[i.replace('ew','ou').replace('ow','ou').replace('ey','ii') for i in j] for j in L]
+    def __init__(self, verb, weak = None, override = False):
         self.verb = verb
-        self.group = group(verb)
-        self.tense = None
-        self.person = None
-        self.number = None
-        self.mood = "Indicative"
-        self.voice = "Active"
+        self.weak = weak
+        self.override = override
+        self.group = group(verb, override)
+    def __getitem__(self, args):
+        #Person → Number → Gender → Tense/Aspect/Mood → Voice
+        #verb[person, number, gender, aspect, mood, voice]
+        #----------------------------------
+        #person: 1, 2, 3
+        #number: 1 or >1
+        #gender: m, f
+        #aspect: np, p, imp
+        #------------------------------------
+        # person, number, gender, aspect, voice = args
+        L = conjugate(self.verb, self.weak, self.override)
+        print(L)
+        l = len(args)
+        match l:
+            case 1:
+                raise Exception("gang, you gotta enter more than one parameter to get anything")
+            case 2:
+                person, number = args
+                return get(L, person, number)
 
-    def conjugate(self, tense, person, number, mood, voice):
-        self.tense = tense
-        self.person = person
-        self.number = number
-        self.mood = "Indicative" if mood is None else mood
-        self.voice = "Active" if voice is None else voice
-        # Implement conjugation logic here based on the provided parameters
+            case 3:
+                #just person, number and gender
+                person, number, gender = args
+                return get(L, person, number, gender)
+            case 4:
+                person, number, gender, aspect = args
+                if isinstance(aspect, str):
+                    aspect = aspect.lower()
+                    match aspect[0]:
+                        case 'p':
+                            aspect = 0
+                        case 'n':
+                            aspect = 1
+                        case _:
+                            aspect = 2
+                return get(L, person, number, gender, aspect)
+            case 5:
+                person, number, gender, aspect, voice = args
+                voice = voice.lower()
+                if voice[0] == 'p':
+                    L = conjugate(passive(self.verb), self.weak, self.override)
+                elif voice[0] == 'c':
+                    L = conjugate(causative(self.verb, self.weak, self.override), self.weak, self.override)
+                if isinstance(aspect, str):
+                    aspect = aspect.lower()
+                    match aspect[0]:
+                        case 'p':
+                            aspect = 0
+                        case 'n':
+                            aspect = 1
+                        case _:
+                            aspect = 2
+                return get(L, person, number, gender, aspect)
+            case _:
+                raise Exception("gang, max parameters are 5")
 
-    def __str__(self):
-        return f"{self.verb} (Tense: {self.tense}, Person: {self.person}, Number: {self.number}, Mood: {self.mood}, Voice: {self.voice})"
+#Person → Number → Gender → Tense/Aspect/Mood → Voice
+#verb[person, number, gender, aspect, mood, voice]
+#----------------------------------
+#person: 1, 2, 3
+#number: 1 or >1
+#gender: m, f
+#aspect: np, p, imp
+#------------------------------------
+# person, number, gender, aspect, voice = args
+
+a = verb("msee", 'i')
+
+print(a[3, 10, 'n', 'np', 'p'])
