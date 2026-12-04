@@ -16,11 +16,11 @@ KLEE=[['kliit','kliit','klee','kleet','kliine','kliito','kleeo'],['neekel','teek
 
 WQOF=[['wqoft','wqoft','wqof','woqfet','wqofne','wqofto','woqfo'],['neeqef','teeqef','yeeqef','teeqef','neeqfo','teeqfo','yeeqfo'],['eeqef','eeqfo']]
 
-f={"klee":KLEE,"ꝁđee":ꝀĐEE,"raa":RAA,"jee":JEE, "wqof":WQOF}
+f={"klee":KLEE,"ꝁđee":ꝀĐEE,"raa":RAA,"jee":JEE, "wqof":WQOF, "bee":BEE}
 
 fp={'raa':'traa', 'jee':'tjee'}
 
-g={"oa":('o','aa'),"oi":('o','ii'),'ee':('e','ee'),'o':('o','ou'),'e':('e','ii')}
+g={"oa":('o','aa'),"oi":('o','ii'),'ee':('e','ee'),'ou':('o','ou'),'ei':('e','ii')}
 
 irregulars = ["klee","ꝁđee","raa","bee","jee","wqof"]
 

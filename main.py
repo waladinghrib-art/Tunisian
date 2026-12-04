@@ -1,6 +1,6 @@
 from groups import group
 
-Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['{s}','{r}o']]
+
 
 print(group("sthee"))
 
