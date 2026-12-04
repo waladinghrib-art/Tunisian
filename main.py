@@ -1,4 +1,5 @@
 from conjugation import*
+from latin_to_arabic import*
 
 def get(L, number, person, gender = 'n', aspect = 0):
     if person>1: person = 2
@@ -70,8 +71,8 @@ class verb:
                 return get(L, person, number, gender, aspect)
             case _:
                 raise Exception("gang, max parameters are 5")
-    def __repr__(self):
-        return str(conjugate(self.verb, self.weak, self.override))
+    def invoke(self):
+        return conjugate(self.verb, self.weak, self.override)
 
 #Person → Number → Gender → Tense/Aspect/Mood → Voice
 #verb[person, number, gender, aspect, mood, voice]
@@ -83,9 +84,3 @@ class verb:
 #voice: a, p, c, x
 #------------------------------------
 # person, number, gender, aspect, voice = args
-
-a = verb("hass", 'o')
-b = verb("tmass", 'e')
-
-print(a[3, 10, 'n', 'i'])
-print(b)
