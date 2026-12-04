@@ -84,9 +84,3 @@ class verb:
 #voice: a, p, c, x
 #------------------------------------
 # person, number, gender, aspect, voice = args
-
-a = verb("hass", 'o')
-b = verb("tmass", 'e')
-
-print(a[3, 10, 'n', 'i'])
-print(b)
