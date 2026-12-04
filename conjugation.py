@@ -1,6 +1,6 @@
 from groups import *
 
-Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['{s}','{r}o']]
+Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['ꝁann{s}','{s}','ꝁaly{s}','ꝁalt{s}','ꝁann{r}o','{r}o','ꝁaly{r}o']]
 
 class VerbFormError(Exception):
     pass
@@ -98,12 +98,11 @@ def ep_generate(verb, weak):
             r += r[-1]
         case "CVC":
             r = r[:-2] + r[-1] # CVC -> CC: gmal -> gml
-    print(generate(verb, weak))
     p, q, _, _, t, u, v = list(generate(verb, weak))
     p = prefix + p
     q = prefix + q
- #   r = prefix + r
- #   s = prefix + s
+    r = prefix + r
+    s = prefix + s
     t = prefix + t
     u = prefix + u
     v = prefix + v
@@ -157,6 +156,6 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
-print(group("nsee"))
+#print(conjugate("tensee", 'e'))
 #print(generate("nsee", 'e'))
 #print(generate(passive("msee"), 'i'))

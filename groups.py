@@ -49,7 +49,7 @@ def group(verb, override = False): #str -> str
             return 'E' + group(verb[2:], True)
         elif verb[:2] == "te" and group(verb[2:], True):
             return 'P' + group(verb[2:], True)
-        else: # if verb[0] == 't' and group(verb[1:]):
+        elif verb[0] == 't' and group(verb[1:]):
             return 'P' + group(verb[1:], True)
     #regular 1 to 7 groups + CtCVV
     c = characterize(verb)

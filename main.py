@@ -24,7 +24,6 @@ class verb:
         #------------------------------------
         # person, number, gender, aspect, voice = args
         L = conjugate(self.verb, self.weak, self.override)
-        print(L)
         l = len(args)
         match l:
             case 1:
@@ -52,7 +51,9 @@ class verb:
             case 5:
                 person, number, gender, aspect, voice = args
                 voice = voice.lower()
-                if voice[0] == 'p':
+                if voice[0] == 'x':
+                    L = conjugate(passive(causative(self.verb, self.weak, self.override)), self.weak, self.override)
+                elif voice[0] == 'p':
                     L = conjugate(passive(self.verb), self.weak, self.override)
                 elif voice[0] == 'c':
                     L = conjugate(causative(self.verb, self.weak, self.override), self.weak, self.override)
@@ -65,9 +66,12 @@ class verb:
                             aspect = 1
                         case _:
                             aspect = 2
+                print(L)
                 return get(L, person, number, gender, aspect)
             case _:
                 raise Exception("gang, max parameters are 5")
+    def __repr__(self):
+        return str(conjugate(self.verb, self.weak, self.override))
 
 #Person → Number → Gender → Tense/Aspect/Mood → Voice
 #verb[person, number, gender, aspect, mood, voice]
@@ -76,9 +80,12 @@ class verb:
 #number: 1 or >1
 #gender: m, f
 #aspect: np, p, imp
+#voice: a, p, c, x
 #------------------------------------
 # person, number, gender, aspect, voice = args
 
-a = verb("msee", 'i')
+a = verb("hass", 'o')
+b = verb("tmass", 'e')
 
-print(a[3, 10, 'n', 'np', 'p'])
+print(a[3, 10, 'n', 'i'])
+print(b)
