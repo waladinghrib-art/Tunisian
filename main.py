@@ -87,5 +87,5 @@ class verb:
 a = verb("hass", 'o')
 b = verb("tmass", 'e')
 
-print(a[3, 10, 'n', 'i'])
+print(a)
 print(b)
