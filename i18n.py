@@ -10,7 +10,6 @@ TEXTS = {
     for code in LANGUAGES
 }
 
-
 def translate(lang, key, **values):
     text = TEXTS.get(lang, {}).get(key)
     if text is None:

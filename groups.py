@@ -4,17 +4,17 @@ C=['b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 't
 
 PERSONS=["eene","enti","húe","híe","aħne","entoume","houme"]
 
-RAA=[['riit','riit','raa','raat','riine','riito','raao'],['nra','tra','yra','tra','nraao','traao','yraao'],['raa','raao']]
+RAA=[['riit','riit','raa','raat','riine','riito','raao'],['nra','tra','yra','tra','nraao','traao','yraao'],['ꝁanra', 'ra', 'ꝁalyra', 'ꝁaltra', 'ꝁanraao', 'raao', 'ꝁalyraao']]
 
-JEE=[['jiit','jiit','jee','jeet','jiine','jiito','jeeo'],['nji','tji','yji','tji','njiio','tjiio','yjiio','yjiio'],['iije','iijeeo']]
+JEE=[['jiit','jiit','jee','jeet','jiine','jiito','jeeo'],['nji','tji','yji','tji','njiio','tjiio','yjiio','yjiio'],['ꝁanji', 'iije', 'ꝁalyji', 'ꝁaltji', 'ꝁanjiio', 'iijeeo', 'ꝁalyjiio']]
 
-BEE=[['biit','biit','bee','beet','biine','biito','beeo'],['neebe','teebe','yeebe','teebe','neebeo','teebeo','yeebeo'],['ebee','ebeeo']]
+BEE=[['biit','biit','bee','beet','biine','biito','beeo'],['neebe','teebe','yeebe','teebe','neebeo','teebeo','yeebeo'],['ꝁanneebe', 'eebe', 'ꝁalyeebe', 'ꝁalteebe', 'ꝁanneebeeo', 'eebeeo', 'ꝁalyeebeeo']]
 
-KLEE=[['kliit','kliit','klee','kleet','kliine','kliito','kleeo'],['neekel','teekel','yeekel','teekel','neeklo','teeklo','yeeklo'],['koul','koulo']]
+KLEE=[['kliit','kliit','klee','kleet','kliine','kliito','kleeo'],['neekel','teekel','yeekel','teekel','neeklo','teeklo','yeeklo'],['ꝁanneekel', 'koul', 'ꝁalyeekel', 'ꝁalteekel', 'ꝁanneeklo', 'koulo', 'ꝁalyeeklo']]
 
-ꝀĐEE=[['ꝁđiit','ꝁđiit','ꝁđee','ꝁđeet','ꝁđiine','ꝁđiito','ꝁđeeo'],['neeꝁeđ','teeꝁeđ','yeeꝁeđ','teeꝁeđ','neeꝁđo','teeꝁđo','yeeꝁđo'],['ꝁouđ','ꝁouđo']]
+ꝀĐEE=[['ꝁđiit','ꝁđiit','ꝁđee','ꝁđeet','ꝁđiine','ꝁđiito','ꝁđeeo'],['neeꝁeđ','teeꝁeđ','yeeꝁeđ','teeꝁeđ','neeꝁđo','teeꝁđo','yeeꝁđo'],['ꝁanneeꝁeđ', 'ꝁouđ', 'ꝁalyeeꝁeđ', 'ꝁalteeꝁeđ', 'ꝁanneeꝁđo', 'ꝁouđo', 'ꝁalyeeꝁđo']]
 
-WQOF=[['wqoft','wqoft','wqof','woqfet','wqofne','wqofto','woqfo'],['neeqef','teeqef','yeeqef','teeqef','neeqfo','teeqfo','yeeqfo'],['eeqef','eeqfo']]
+WQOF=[['wqoft','wqoft','wqof','woqfet','wqofne','wqofto','woqfo'],['neeqef','teeqef','yeeqef','teeqef','neeqfo','teeqfo','yeeqfo'],['ꝁanneeqef', 'eeqef', 'ꝁalyeeqef', 'ꝁalteeqef', 'ꝁanneeqfo', 'eeqfo', 'ꝁalyeeqfo']]
 
 f={"klee":KLEE,"ꝁđee":ꝀĐEE,"raa":RAA,"jee":JEE, "wqof":WQOF, "bee":BEE}
 
@@ -34,7 +34,7 @@ def group(verb, override = False): #str -> str
     verb = verb.lower()
 
     #irregular verbs
-    if verb in irregulars: return verb.upper()
+    if verb in irregulars: return characterize(verb)
 
     #passive and estimative verb classifications
 
@@ -55,10 +55,11 @@ def group(verb, override = False): #str -> str
     c = characterize(verb)
     if len(verb) == 4 or c == "CCCVV":
         return c #CCCVV included
-    else: #CV, CVC,VVC
+    elif len(verb)>5: #CV, CVC,VVC
         if c[-2:] == 'CV':
             return 'V1'
         elif c[-3:] == 'CVC':
             return 'V2'
         elif c[-3:] == 'VVC': return 'V3'
-        else: return "ERROR"
+        else: return ''
+    else: return ''

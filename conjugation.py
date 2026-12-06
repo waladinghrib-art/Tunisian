@@ -1,6 +1,6 @@
 from groups import *
 
-Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['ꝁann{s}','{s}','ꝁaly{s}','ꝁalt{s}','ꝁann{r}o','{r}o','ꝁaly{r}o']]
+Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['ꝁan{ep}{s}','{s}','ꝁaly{s}','ꝁalt{s}','ꝁan{ep}{r}o','{r}o','ꝁaly{r}o']]
 
 class VerbFormError(Exception):
     pass
@@ -9,7 +9,7 @@ def generate(verb, weak, override = False):
     if verb in f: return f[verb]
     gr = group(verb, override)
 
-    if gr == "ERROR": raise VerbFormError("Verb failed to be classified by module \"groups\"")
+    if not gr: raise VerbFormError("Verb failed to be classified by module \"groups\"")
 
     p = q = r = s = t = u = v = verb
     e = 'e' if verb[0] in C and verb[1] in C else ''
@@ -68,6 +68,7 @@ def generate(verb, weak, override = False):
                 t = p = a + c + d
                 u = q = verb
                 r = s = e + verb
+
     return p, q, r, s, t, u, v
 
 def ep_generate(verb, weak):
@@ -125,7 +126,9 @@ def o_to_w (word):
 def conjugate(verb, weak, override = False): # str -> list
     if verb in f: return f[verb]
     p, q, r, s, t, u, v = generate(verb, weak, override)
-    return [[o_to_w(i.format(p = p, q = q, r = r, s = s, t = t, u = u, v = v)) for i in j] for j in Common]
+    #imperative completion diagram
+    ep = 'n' if s[0] in V else ''
+    return [[o_to_w(i.format(p = p, q = q, r = r, s = s, t = t, u = u, v = v, ep = ep)) for i in j] for j in Common]
 
 def causative(verb, weak, override = False): # str -> str
     if verb in irregulars:
@@ -156,6 +159,6 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
-#print(conjugate("tensee", 'e'))
-#print(generate("nsee", 'e'))
+#print(conjugate("tensee", 'e')) #fiha mochkla
+print(conjugate("zraaq", 'e'))
 #print(generate(passive("msee"), 'i'))

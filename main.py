@@ -1,86 +1,40 @@
-from conjugation import*
-from latin_to_arabic import*
+from flask import Flask, render_template, request
+from verbs import verb
+from conjugation import VerbFormError
 
-def get(L, number, person, gender = 'n', aspect = 0):
-    if person>1: person = 2
-    x = person + number - 2
-    if gender.lower()[0] == 'f': x = 3
-    if person == 2: x += 3
-    return L[aspect][x]
+app = Flask(__name__)
 
-class verb:
-    def __init__(self, verb, weak = None, override = False):
-        self.verb = verb
-        self.weak = weak
-        self.override = override
-        self.group = group(verb, override)
-    def __getitem__(self, args):
-        #Person → Number → Gender → Tense/Aspect/Mood → Voice
-        #verb[person, number, gender, aspect, mood, voice]
-        #----------------------------------
-        #person: 1, 2, 3
-        #number: 1 or >1
-        #gender: m, f
-        #aspect: np, p, imp
-        #------------------------------------
-        # person, number, gender, aspect, voice = args
-        L = conjugate(self.verb, self.weak, self.override)
-        l = len(args)
-        match l:
-            case 1:
-                raise Exception("gang, you gotta enter more than one parameter to get anything")
-            case 2:
-                person, number = args
-                return get(L, person, number)
+def front (K, x):
+    K = K[::-1]
+    K.append(x)
+    K = K[::-1]
 
-            case 3:
-                #just person, number and gender
-                person, number, gender = args
-                return get(L, person, number, gender)
-            case 4:
-                person, number, gender, aspect = args
-                if isinstance(aspect, str):
-                    aspect = aspect.lower()
-                    match aspect[0]:
-                        case 'p':
-                            aspect = 0
-                        case 'n':
-                            aspect = 1
-                        case _:
-                            aspect = 2
-                return get(L, person, number, gender, aspect)
-            case 5:
-                person, number, gender, aspect, voice = args
-                voice = voice.lower()
-                if voice[0] == 'x':
-                    L = conjugate(passive(causative(self.verb, self.weak, self.override)), self.weak, self.override)
-                elif voice[0] == 'p':
-                    L = conjugate(passive(self.verb), self.weak, self.override)
-                elif voice[0] == 'c':
-                    L = conjugate(causative(self.verb, self.weak, self.override), self.weak, self.override)
-                if isinstance(aspect, str):
-                    aspect = aspect.lower()
-                    match aspect[0]:
-                        case 'p':
-                            aspect = 0
-                        case 'n':
-                            aspect = 1
-                        case _:
-                            aspect = 2
-                print(L)
-                return get(L, person, number, gender, aspect)
-            case _:
-                raise Exception("gang, max parameters are 5")
-    def invoke(self):
-        return conjugate(self.verb, self.weak, self.override)
+@app.route("/", methods=["GET", "POST"])
+def home():
+    error = None
+    group = None
+    L = []
 
-#Person → Number → Gender → Tense/Aspect/Mood → Voice
-#verb[person, number, gender, aspect, mood, voice]
-#----------------------------------
-#person: 1, 2, 3
-#number: 1 or >1
-#gender: m, f
-#aspect: np, p, imp
-#voice: a, p, c, x
-#------------------------------------
-# person, number, gender, aspect, voice = args
+    if request.method == "POST":
+        verb_input = request.form.get("verb_input", "").strip().lower()
+        weakness = request.form.get("weakness", "").strip().lower()
+        if verb_input:
+            try:
+                result = verb(verb_input, weakness)
+                L = result.L
+                a, b, c = L
+                front(a, "Past")
+                front(b, "Non-past")
+                front(c, "Imperative")
+                L = [a, b, c]
+                group = result.group
+            except (ValueError, KeyError, IndexError, VerbFormError):
+                error = "Please enter a valid verb or a valid weakness."
+        else:
+            error = "Please enter a verb."
+
+    return render_template("base.html", html_lang="en", group=group, L=L, error=error)
+
+
+if __name__ == "__main__":
+    app.run(debug=True)

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="{{html_lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% macro render_table(group, L) %}
+        <table>
+            <tr>
+                <th rowspan=3>{% if group %}Grouop {{group}}{% endif %}</th>
+                <th colspan=4>Singular</th>
+                <th colspan=3>Plural</th>
+            </tr>
+            <tr>
+                <th>1st person</th>
+                <th>2nd person</th>
+                <th colspan=2>3rd person</th>
+                <th>1st person</th>
+                <th>2nd person</th>
+                <th>3rd person</th>
+            </tr>
+            <tr>
+                <th>eene</th>
+                <th>enti</th>
+                <th>húe</th>
+                <th>híe</th>
+                <th>aħne</th>
+                <th>entoume</th>
+                <th>houme</th>
+            </tr>
+            <tr>
+                <th>Past</th>
+                {% for conjugated_verb in L[0] %}
+                    <td>{{ conjugated_verb }}</td>
+                {% endfor %}
+            </tr>
+            <tr>
+                <th>Non-past</th>
+                {% for conjugated_verb in L[1] %}
+                    <td>{{ conjugated_verb }}</td>
+                {% endfor %}
+            </tr>
+            <tr>
+            <th>Imperative</th>
+                {% for conjugated_verb in L[2] %}
+                    <td>{{ conjugated_verb }}</td>
+                {% endfor %}
+            </tr>
+        </table>
+    {% endmacro %}
+
+    <form method="POST" action="/">
+    <label>Enter verb: </label>
+    <input type="text" name="verb_input" placeholder="e.g. klee">
+    <label>Enter weakness: </label>
+    <input type="text" name="weakness">
+    <button type="submit">Conjugate</button>
+    {% if error %}<p>{{ error }}</p>{% endif %}
+
+    {{render_table(group, L)}}
+</form>
+</body>
+</html>
