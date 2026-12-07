@@ -1,23 +1,33 @@
-from groups import *
+from helpers.groups import *
 
 Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['ꝁan{ep}{s}','{s}','ꝁaly{s}','ꝁalt{s}','ꝁan{ep}{r}o','{r}o','ꝁaly{r}o']]
 
-class VerbFormError(Exception):
-    pass
+class VerbFormError(Exception): pass
+
+def valid(char):
+    test = True
+    i = 0
+    while test and i<len(char):
+        test = char[i] in {'C', 'V'}
+        i+=1
+    return test
 
 def generate(verb, weak, override = False):
     if verb in f: return f[verb]
     gr = group(verb, override)
 
-    if not gr: raise VerbFormError("Verb failed to be classified by module \"groups\"")
+    if not gr or not valid(characterize(verb)): raise VerbFormError("Verb failed to be classified by module \"groups\"")
 
     p = q = r = s = t = u = v = verb
     e = 'e' if verb[0] in C and verb[1] in C else ''
     if gr[0] in {'E', 'P'}: 
         (p, q, r, s, t, u, v) = ep_generate(verb, weak)
     
-    elif len(verb) == 4:
-        a,b,c,d = verb
+    elif len(verb) == 4 or gr == "CCCVV":
+        if gr == "CCCVV":
+            a, k, b, c, d = verb
+            a+=k
+        else: a,b,c,d = verb
         match gr:
             case "CVCC":
                 t = p = verb + "ii"
@@ -31,9 +41,6 @@ def generate(verb, weak, override = False):
                 r = weak + a + b + d
                 s = weak + a + b + 'e' + d
             case "CCVV" | "CCCVV":
-                if gr == "CCCVV":
-                    a, k, b, c, d = verb
-                    a+=k
                 x = 'a' if weak == 'a' else 'e'
                 t = p = a + b + "ii"
                 u = q = verb
@@ -45,6 +52,7 @@ def generate(verb, weak, override = False):
                 q = verb
                 t = p = a + wp + d
                 r = s = a + wnp + d
+            case _: raise VerbFormError("Unkown")
     else:
         match gr:
             case "V1":
@@ -68,6 +76,7 @@ def generate(verb, weak, override = False):
                 t = p = a + c + d
                 u = q = verb
                 r = s = e + verb
+            case _: raise VerbFormError("Unknown verb")
 
     return p, q, r, s, t, u, v
 
@@ -160,5 +169,4 @@ def estimative(verb, override = False):
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
 #print(conjugate("tensee", 'e')) #fiha mochkla
-print(conjugate("zraaq", 'e'))
 #print(generate(passive("msee"), 'i'))

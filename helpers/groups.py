@@ -28,10 +28,13 @@ gc={"oa":'w',"oi":'y','ee':'y','ou':'w','ei':'y'}
 
 irregulars = ["klee","ꝁđee","raa","bee","jee","wqof"]
 
-characterize = lambda verb : ''.join(['C' if i in C else 'V' for i in verb])
+characterize = lambda verb : ''.join(['C' if i in C else ('V' if i in V else i) for i in verb])
  
 def group(verb, override = False): #str -> str
     verb = verb.lower()
+
+    #naughty empty input
+    if not verb: return ''
 
     #irregular verbs
     if verb in irregulars: return characterize(verb)
@@ -55,7 +58,7 @@ def group(verb, override = False): #str -> str
     c = characterize(verb)
     if len(verb) == 4 or c == "CCCVV":
         return c #CCCVV included
-    elif len(verb)>5: #CV, CVC,VVC
+    elif len(verb)>4: #CV, CVC,VVC
         if c[-2:] == 'CV':
             return 'V1'
         elif c[-3:] == 'CVC':
@@ -63,3 +66,4 @@ def group(verb, override = False): #str -> str
         elif c[-3:] == 'VVC': return 'V3'
         else: return ''
     else: return ''
+print(group("w2555jejde"))

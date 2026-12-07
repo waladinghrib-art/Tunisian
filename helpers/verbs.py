@@ -1,5 +1,5 @@
-from conjugation import*
-from latin_to_arabic import*
+from helpers.conjugation import*
+from helpers.latin_to_arabic import*
 
 def get(L, number, person, gender = 'n', aspect = 0):
     if person>1: person = 2
@@ -84,3 +84,5 @@ class verb:
 #voice: a, p, c, x
 #------------------------------------
 # person, number, gender, aspect, voice = args
+
+print(verb('tekteb'))

@@ -1,65 +1,115 @@
-<!DOCTYPE html>
-<html lang="{{html_lang}}">
+{% from "macros.html" import render_table %}
+<!doctype html>
+<html lang="{{ html_lang|default('en') }}">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ed">
+    <title>Tunisian Verb Conjugator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    {% macro render_table(group, L) %}
-        <table>
-            <tr>
-                <th rowspan=3>{% if group %}Grouop {{group}}{% endif %}</th>
-                <th colspan=4>Singular</th>
-                <th colspan=3>Plural</th>
-            </tr>
-            <tr>
-                <th>1st person</th>
-                <th>2nd person</th>
-                <th colspan=2>3rd person</th>
-                <th>1st person</th>
-                <th>2nd person</th>
-                <th>3rd person</th>
-            </tr>
-            <tr>
-                <th>eene</th>
-                <th>enti</th>
-                <th>húe</th>
-                <th>híe</th>
-                <th>aħne</th>
-                <th>entoume</th>
-                <th>houme</th>
-            </tr>
-            <tr>
-                <th>Past</th>
-                {% for conjugated_verb in L[0] %}
-                    <td>{{ conjugated_verb }}</td>
-                {% endfor %}
-            </tr>
-            <tr>
-                <th>Non-past</th>
-                {% for conjugated_verb in L[1] %}
-                    <td>{{ conjugated_verb }}</td>
-                {% endfor %}
-            </tr>
-            <tr>
-            <th>Imperative</th>
-                {% for conjugated_verb in L[2] %}
-                    <td>{{ conjugated_verb }}</td>
-                {% endfor %}
-            </tr>
-        </table>
-    {% endmacro %}
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-mark" aria-hidden="true">ت</span>
+                <span class="brand-name">Tunisian <strong>Verb Lab</strong></span>
+            </a>
+            <span class="header-note">A little grammar, a lot of verbs.</span>
+        </header>
 
-    <form method="POST" action="/">
-    <label>Enter verb: </label>
-    <input type="text" name="verb_input" placeholder="e.g. klee">
-    <label>Enter weakness: </label>
-    <input type="text" name="weakness">
-    <button type="submit">Conjugate</button>
-    {% if error %}<p>{{ error }}</p>{% endif %}
+        <main>
+            <section class="hero">
+                <p class="eyebrow">TUNISIAN ARABIC · VERB TOOL</p>
+                <h1>Find the right <span>form.</span></h1>
+                <p class="hero-copy">Enter a verb to explore its past, non-past, and imperative forms.</p>
+            </section>
 
-    {{render_table(group, L)}}
-</form>
+            <section class="input-card" aria-labelledby="form-title">
+                <div class="card-heading">
+                    <span class="step-number" aria-hidden="true">01</span>
+                    <div>
+                        <h2 id="form-title">Your verb</h2>
+                        <p>Start with a verb in Latin transliteration.</p>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('home') }}" class="verb-form">
+                    <div class="field">
+                        <label for="verb-input">Verb</label>
+                        <input
+                            id="verb-input"
+                            type="text"
+                            name="verb_input"
+                            placeholder="e.g. klee"
+                            value="{{ request.form.get('verb_input', '') }}"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+                    <div class="field">
+                        <label for="weakness">Weakness <span class="optional">(if needed)</span></label>
+                        <input
+                            id="weakness"
+                            type="text"
+                            name="weakness"
+                            placeholder="e.g. ee"
+                            value="{{ request.form.get('weakness', '') }}"
+                            autocomplete="off"
+                        >
+                    </div>
+                    <div class="form-options">
+                        <label class="override-option" for="override">
+                            <input
+                                id="override"
+                                type="checkbox"
+                                name="override"
+                                value="1"
+                                {% if override %}checked{% endif %}
+                            >
+                            <span>
+                                <strong>Override prefix check</strong>
+                                <small>Don't classify a leading t-/st- as passive or estimative.</small>
+                            </span>
+                        </label>
+                        <button class="submit-button" type="submit">
+                        Conjugate <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                </form>
+
+                {% if error %}
+                    <p class="error-message" role="alert">{{ error }}</p>
+                {% endif %}
+            </section>
+
+            {% if L %}
+                <section class="results" aria-labelledby="results-title">
+                    <div class="results-heading">
+                        <div>
+                            <p class="eyebrow">THE CONJUGATION</p>
+                            <h2 id="results-title">Your results</h2>
+                        </div>
+                        {% if group %}
+                            <span class="group-badge">Group <strong>{{ group }}</strong></span>
+                        {% endif %}
+                    </div>
+                    <div class="table-scroll">
+                        {{ render_table(group, L) }}
+                    </div>
+                </section>
+            {% else %}
+                <section class="empty-state" aria-label="Getting started">
+                    <span class="empty-icon" aria-hidden="true">✳</span>
+                    <p>Your conjugation will appear here.</p>
+                </section>
+            {% endif %}
+        </main>
+
+        <footer class="site-footer">
+            <span>Tunisian Verb Lab</span>
+            <span>Built for curious language learners</span>
+        </footer>
+    </div>
 </body>
 </html>

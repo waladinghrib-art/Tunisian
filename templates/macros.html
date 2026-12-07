@@ -1,37 +1,45 @@
 {% macro render_table(group, L) %}
-    <table>
-        <tr>
-            <th rowspan=3>Grouop {{group}}</th>
-            <th colspan=4>Singular</th>
-            <th colspan=3>Plural</th>
-        </tr>
-        <tr>
-            <th>1st person</th>
-            <th>2nd person</th>
-            <th colspan=2>3rd person</th>
-            <th>1st person</th>
-            <th>2nd person</th>
-            <th>3rd person</th>
-        </tr>
-        <tr>
-            <th>eene</th>
-            <th>enti</th>
-            <th>húe</th>
-            <th>híe</th>
-            <th>aħne</th>
-            <th>entoume</th>
-            <th>houme</th>
-        </tr>
-        {% for aspect in L %}
-            {% for verb in aspect %}
-                <td>verb</td>
-                <td>verb</td>
-                <td>verb</td>
-                <td>verb</td>
-                <td>verb</td>
-                <td>verb</td>
-                <td>verb</td>
+    <table class="conjugation-table">
+        <caption class="visually-hidden">Tunisian verb conjugations by person and tense</caption>
+        <thead>
+            <tr>
+                <th class="group-heading" rowspan="3" scope="col">Group {{ group }}</th>
+                <th colspan="4" scope="colgroup">Singular</th>
+                <th colspan="3" scope="colgroup">Plural</th>
+            </tr>
+            <tr>
+                <th scope="col">1st person</th>
+                <th scope="col">2nd person</th>
+                <th colspan="2" scope="colgroup">3rd person</th>
+                <th scope="col">1st person</th>
+                <th scope="col">2nd person</th>
+                <th scope="col">3rd person</th>
+            </tr>
+            <tr class="pronouns">
+                <th scope="col">eene</th>
+                <th scope="col">enti</th>
+                <th scope="col">
+                    <span class="gender-label">Masculine</span>
+                    <span class="pronoun-name">húe</span>
+                </th>
+                <th scope="col">
+                    <span class="gender-label">Feminine</span>
+                    <span class="pronoun-name">híe</span>
+                </th>
+                <th scope="col">aħne</th>
+                <th scope="col">entoume</th>
+                <th scope="col">houme</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for aspect in L %}
+                <tr>
+                    <th class="tense-heading" scope="row">{{ ["Past", "Non-past", "Imperative"][loop.index0] }}</th>
+                    {% for conjugated_verb in aspect %}
+                        <td>{{ conjugated_verb }}</td>
+                    {% endfor %}
+                </tr>
             {% endfor %}
-        {% endfor %}
+        </tbody>
     </table>
 {% endmacro %}
