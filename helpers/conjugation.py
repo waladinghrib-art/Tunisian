@@ -1,4 +1,5 @@
-from helpers.groups import *
+try: from helpers.groups import *
+except: from groups import*
 
 Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['ꝁan{ep}{s}','{s}','ꝁaly{s}','ꝁalt{s}','ꝁan{ep}{r}o','{r}o','ꝁaly{r}o']]
 
@@ -139,6 +140,7 @@ def o_to_w (word):
 
 def conjugate(verb, weak, override = False): # str -> list
     if verb in f: return f[verb]
+    if verb in fp: return fp[verb]
 
     p, q, r, s, t, u, v = generate(verb, weak, override)
     #imperative completion diagram
@@ -174,5 +176,5 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
-print(conjugate("staad", 'a')) #probleem hnee
+print(conjugate("raa",1)) #probleem hnee
 #print(generate(passive("msee"), 'i'))

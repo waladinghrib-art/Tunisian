@@ -1,4 +1,5 @@
-from helpers.conjugation import*
+try: from helpers.conjugation import*
+except: from conjugation import *
 
 def get(L, number, person, gender = 'n', aspect = 0):
     if person>1: person = 2
@@ -84,4 +85,4 @@ class verb:
 #------------------------------------
 # person, number, gender, aspect, voice = args
 
-print(verb('tekteb'))
+print(verb('raa'))
