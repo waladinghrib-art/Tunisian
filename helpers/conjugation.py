@@ -32,11 +32,10 @@ def generate(verb, weak, override = False):
     gr = group(verb, override)
 
     if not gr or not valid(characterize(verb)): raise VerbFormError("Verb failed to be classified by module \"groups\"")
-
     p = q = r = s = t = u = v = verb
     e = 'e' if verb[0] in C and verb[1] in C else ''
     if gr[0] in {'E', 'P'}: 
-        (p, q, r, s, t, u, v) = ep_generate(verb, weak)
+        p, q, r, s, t, u, v = ep_generate(verb, weak)
     
     elif len(verb) == 4 or gr == "CCCVV":
         if gr == "CCCVV":
@@ -189,5 +188,5 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
-print(conjugate("klee",1)) #probleem hnee
+print(conjugate("traa",1)) #probleem hnee
 #print(generate(passive("msee"), 'i'))
