@@ -1,4 +1,4 @@
-from conjugation import*
+from helpers.conjugation import*
 
 def get(L, number, person, gender = 'n', aspect = 0):
     if person>1: person = 2

@@ -32,7 +32,7 @@ def home():
         else:
             error = "Please enter a verb."
 
-    return render_template("base.html", html_lang="en", group=group, L=L, error=error, override=override)
+    return render_template("index.html", html_lang="en", group=group, L=L, error=error, override=override)
 
 
 if __name__ == "__main__":
