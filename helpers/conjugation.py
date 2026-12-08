@@ -1,4 +1,4 @@
-from helpers.groups import *
+from groups import *
 
 Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['ꝁan{ep}{s}','{s}','ꝁaly{s}','ꝁalt{s}','ꝁan{ep}{r}o','{r}o','ꝁaly{r}o']]
 
@@ -37,7 +37,8 @@ def generate(verb, weak, override = False):
             case "CCVC":
                 if c!='a': weak = c
                 t = p  = verb
-                u = q = a + c + b + d + 'e' #metathesis
+                u = a + c + b + d + 'e' #metathesis
+                q = a + c + b + d
                 r = weak + a + b + d
                 s = weak + a + b + 'e' + d
             case "CCVV" | "CCCVV":
@@ -94,33 +95,37 @@ def ep_generate(verb, weak):
         prefix = "t"; verb = verb[1:]
     else: return (None for _ in range(7))
     if verb in fp: return fp[verb]
-    #teqra -> netqra; tra -> netra; stfeed -> nestfeed; stagref -> nestagref; glee -> stagle -> nestagle
-    match prefix:
-        case "te" | 'e':
-            s = r = "et" + verb
-        case "sta":
-            s = r = prefix + verb
-        case _:
-            s = r = verb
-    ch = characterize(verb[-3:])
-    match ch:
-        case "CCV":
-            r += r[-1]
-        case "CVC":
-            r = r[:-2] + r[-1] # CVC -> CC: gmal -> gml
+    # teqra -> netqra; tra -> netra; stfeed -> nestfeed; stagref -> nestagref; glee -> stagle -> nestagle
+    # tekteb -> netkteb
     p, q, _, _, t, u, v = list(generate(verb, weak))
-    p = prefix + p
-    q = prefix + q
-    r = prefix + r
-    s = prefix + s
-    t = prefix + t
-    u = prefix + u
-    v = prefix + v
+    match prefix:
+        case "te" | 't': #automatically implies stem verb is CC-initial resp. CV-initial (maybe V-initial i'll investigate)
+            s = "et" + verb # qraa, kteb, staad, hatt, qaal, gadde, facter
+            r = "et" + q
+        case "st":
+            s = "est" + verb # hatt, qaal, gadde, facter
+            r = "est" + q
+        case _:
+            s = "est" + verb #dgaa -> stadga, hmel -> stahmel
+            r = "est" + q
+    
+    def pre(x):
+        if prefix[-1] in V:
+            if x[0] in C and x[1] in V:
+                return prefix[:-1] + x
+            return prefix + x
+        return prefix + x
 
-    e = 'e' if r[0] in C and r[1] in C else ''
-    r = e + r
-    e = 'e' if s[0] in C and s[1] in C else ''
-    s = e + s
+    
+    p = pre(p)
+    q = pre(q)
+    #r = prefix + r
+    #s = prefix + s
+    t = pre(t)
+    u = pre(u)
+    v = pre(v)
+
+    #print(p, q, r, s, t, u, v)
 
     return p, q, r, s, t, u, v
 
@@ -134,6 +139,7 @@ def o_to_w (word):
 
 def conjugate(verb, weak, override = False): # str -> list
     if verb in f: return f[verb]
+
     p, q, r, s, t, u, v = generate(verb, weak, override)
     #imperative completion diagram
     ep = 'n' if s[0] in V else ''
@@ -168,5 +174,5 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
-#print(conjugate("tensee", 'e')) #fiha mochkla
+print(conjugate("staad", 'a')) #probleem hnee
 #print(generate(passive("msee"), 'i'))

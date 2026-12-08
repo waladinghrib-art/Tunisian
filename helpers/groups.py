@@ -47,7 +47,7 @@ def group(verb, override = False): #str -> str
         if verb[:3] == "sta":
             if len(verb[3:]) == 3:
                 verb += verb[-1]
-            return 'E' + group(verb[3:], True)
+            elif group(verb[3:], True): return 'E' + group(verb[3:], True)
         elif verb[:2] == "st" and group(verb[2:], True):
             return 'E' + group(verb[2:], True)
         elif verb[:2] == "te" and group(verb[2:], True):
@@ -66,4 +66,5 @@ def group(verb, override = False): #str -> str
         elif c[-3:] == 'VVC': return 'V3'
         else: return ''
     else: return ''
-print(group("w2555jejde"))
+
+print(group("staad"))
