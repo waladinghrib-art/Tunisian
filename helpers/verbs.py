@@ -1,5 +1,5 @@
-try: from helpers.conjugation import*
-except: from conjugation import *
+try: from conjugation import*
+except: from helpers.conjugation import *
 
 def get(L, number, person, gender = 'n', aspect = 0):
     if person>1: person = 2
@@ -85,9 +85,4 @@ class verb:
 #------------------------------------
 # person, number, gender, aspect, voice = args
 
-<<<<<<< HEAD
 print(verb('raa'))
-=======
-if __name__ == "__main__":
-    print(verb('tekteb'))
->>>>>>> refs/remotes/origin/main

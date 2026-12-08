@@ -1,5 +1,5 @@
-try: from helpers.groups import *
-except: from groups import*
+try: from groups import *
+except: from helpers.groups import*
 
 Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['ꝁan{ep}{s}','{s}','ꝁaly{s}','ꝁalt{s}','ꝁan{ep}{r}o','{r}o','ꝁaly{r}o']]
 
@@ -176,10 +176,5 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
-<<<<<<< HEAD
 print(conjugate("raa",1)) #probleem hnee
-=======
-if __name__ == "__main__":
-    print(conjugate("staad", 'a'))  # probleem hnee
->>>>>>> refs/remotes/origin/main
 #print(generate(passive("msee"), 'i'))
