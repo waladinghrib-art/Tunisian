@@ -67,4 +67,5 @@ def group(verb, override = False): #str -> str
         else: return ''
     else: return ''
 
-print(group("staad"))
+if __name__ == "__main__":
+    print(group("staad"))

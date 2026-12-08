@@ -84,4 +84,5 @@ class verb:
 #------------------------------------
 # person, number, gender, aspect, voice = args
 
-print(verb('tekteb'))
+if __name__ == "__main__":
+    print(verb('tekteb'))
