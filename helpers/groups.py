@@ -67,4 +67,4 @@ def group(verb, override = False): #str -> str
         else: return ''
     else: return ''
 
-print(group("traa"))
+#print(group("traa"))

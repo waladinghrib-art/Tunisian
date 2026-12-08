@@ -14,7 +14,21 @@ def valid(char):
     return test
 
 def generate(verb, weak, override = False):
-    if verb in f: return f[verb]
+    if verb in f:
+        match verb:
+            case "raa":
+                return "rii", "raa", "raa", "ra", "rii", "raa", verb
+            case "jee":
+                return "jii", "jee", "jii", "ji", "jii", "jee", verb
+            case "bee":
+                return "bii", "bee", "eebee", "eebe", "bii", "bee", verb
+            case "klee":
+                return "klii", "klee", "eekl", "eekel", "klii", "klee", verb
+            case "ꝁđee":
+                return "ꝁđii", "ꝁđee", "eeꝁđ", "eeꝁeđ", "ꝁđii", "ꝁđee", verb
+            case "wqof":
+                return verb, "woqf", "eeqf", "eeqef", verb, "woqfe", verb
+                
     gr = group(verb, override)
 
     if not gr or not valid(characterize(verb)): raise VerbFormError("Verb failed to be classified by module \"groups\"")
@@ -140,7 +154,6 @@ def o_to_w (word):
 
 def conjugate(verb, weak, override = False): # str -> list
     if verb in f: return f[verb]
-    if verb in fp: return fp[verb]
 
     p, q, r, s, t, u, v = generate(verb, weak, override)
     #imperative completion diagram
@@ -176,5 +189,5 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
-print(conjugate("raa",1)) #probleem hnee
+print(conjugate("klee",1)) #probleem hnee
 #print(generate(passive("msee"), 'i'))
