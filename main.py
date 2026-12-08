@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request
 from helpers.verbs import verb
 from helpers.conjugation import VerbFormError
@@ -36,4 +37,4 @@ def home():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")

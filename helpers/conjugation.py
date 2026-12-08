@@ -176,5 +176,10 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
+<<<<<<< HEAD
 print(conjugate("raa",1)) #probleem hnee
+=======
+if __name__ == "__main__":
+    print(conjugate("staad", 'a'))  # probleem hnee
+>>>>>>> refs/remotes/origin/main
 #print(generate(passive("msee"), 'i'))

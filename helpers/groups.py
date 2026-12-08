@@ -67,4 +67,9 @@ def group(verb, override = False): #str -> str
         else: return ''
     else: return ''
 
+<<<<<<< HEAD
 print(group("traa"))
+=======
+if __name__ == "__main__":
+    print(group("staad"))
+>>>>>>> refs/remotes/origin/main

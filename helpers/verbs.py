@@ -85,4 +85,9 @@ class verb:
 #------------------------------------
 # person, number, gender, aspect, voice = args
 
+<<<<<<< HEAD
 print(verb('raa'))
+=======
+if __name__ == "__main__":
+    print(verb('tekteb'))
+>>>>>>> refs/remotes/origin/main
