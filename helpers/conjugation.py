@@ -141,8 +141,6 @@ def ep_generate(verb, weak):
     u = pre(u)
     v = pre(v)
 
-    print(p, q, r, s, t, u, v)
-
     return p, q, r, s, t, u, v
 
 def o_to_w (word):
@@ -190,6 +188,3 @@ def estimative(verb, override = False):
     gr = group(verb, override)
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
-
-#print(conjugate("grhhgft")) #probleem hnee
-#print(generate(passive("msee"), 'i'))
