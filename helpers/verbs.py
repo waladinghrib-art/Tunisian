@@ -1,5 +1,5 @@
-try: from conjugation import*
-except: from helpers.conjugation import *
+#from conjugation import*
+from helpers.conjugation import *
 
 def get(L, number, person, gender = 'n', aspect = 0):
     if person>1: person = 2
@@ -9,7 +9,7 @@ def get(L, number, person, gender = 'n', aspect = 0):
     return L[aspect][x]
 
 class verb:
-    def __init__(self, verb, weak = None, override = False):
+    def __init__(self, verb, weak = '', override = False):
         self.verb = verb
         self.weak = weak
         self.override = override
@@ -85,4 +85,4 @@ class verb:
 #------------------------------------
 # person, number, gender, aspect, voice = args
 
-print(verb('raa'))
+#print(verb('raa'))

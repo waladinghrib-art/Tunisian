@@ -1,5 +1,5 @@
-try: from groups import *
-except: from helpers.groups import*
+#from groups import *
+from helpers.groups import*
 
 Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['ꝁan{ep}{s}','{s}','ꝁaly{s}','ꝁalt{s}','ꝁan{ep}{r}o','{r}o','ꝁaly{r}o']]
 
@@ -13,7 +13,7 @@ def valid(char):
         i+=1
     return test
 
-def generate(verb, weak, override = False):
+def generate(verb, weak , override):
     if verb in f:
         match verb:
             case "raa":
@@ -34,7 +34,7 @@ def generate(verb, weak, override = False):
     if not gr or not valid(characterize(verb)): raise VerbFormError("Verb failed to be classified by module \"groups\"")
     p = q = r = s = t = u = v = verb
     e = 'e' if verb[0] in C and verb[1] in C else ''
-    if gr[0] in {'E', 'P'}: 
+    if gr[0] in {'E', 'P'}:
         p, q, r, s, t, u, v = ep_generate(verb, weak)
     
     elif len(verb) == 4 or gr == "CCCVV":
@@ -108,20 +108,20 @@ def ep_generate(verb, weak):
     elif verb[0] == 't':
         prefix = "t"; verb = verb[1:]
     else: return (None for _ in range(7))
-    if verb in fp: return fp[verb]
+    #if verb in fp: return fp[verb]
     # teqra -> netqra; tra -> netra; stfeed -> nestfeed; stagref -> nestagref; glee -> stagle -> nestagle
-    # tekteb -> netkteb
-    p, q, _, _, t, u, v = list(generate(verb, weak))
+    # tekteb -> netkteb/
+    p, q, _, _, t, u, v = list(generate(verb, weak, True))
     match prefix:
         case "te" | 't': #automatically implies stem verb is CC-initial resp. CV-initial (maybe V-initial i'll investigate)
             s = "et" + verb # qraa, kteb, staad, hatt, qaal, gadde, facter
             r = "et" + q
-        case "st":
+        case _:
             s = "est" + verb # hatt, qaal, gadde, facter
             r = "est" + q
-        case _:
-            s = "est" + verb #dgaa -> stadga, hmel -> stahmel
-            r = "est" + q
+        #case _:
+         #   s = "est" + verb #dgaa -> stadga, hmel -> stahmel
+          #  r = "est" + q
     
     def pre(x):
         if prefix[-1] in V:
@@ -133,13 +133,14 @@ def ep_generate(verb, weak):
     
     p = pre(p)
     q = pre(q)
-    #r = prefix + r
-    #s = prefix + s
+    if group(verb) == "CCVV" and verb in f:
+        r = f'ettee{verb[0]}{verb[1]}'
+        s = f'ettee{verb[0]}e{verb[1]}'
     t = pre(t)
     u = pre(u)
     v = pre(v)
 
-    #print(p, q, r, s, t, u, v)
+    print(p, q, r, s, t, u, v)
 
     return p, q, r, s, t, u, v
 
@@ -151,7 +152,7 @@ def o_to_w (word):
 
 # --------- Main Functions -----------
 
-def conjugate(verb, weak, override = False): # str -> list
+def conjugate(verb, weak = '', override = False): # str -> list
     if verb in f: return f[verb]
 
     p, q, r, s, t, u, v = generate(verb, weak, override)
@@ -159,7 +160,7 @@ def conjugate(verb, weak, override = False): # str -> list
     ep = 'n' if s[0] in V else ''
     return [[o_to_w(i.format(p = p, q = q, r = r, s = s, t = t, u = u, v = v, ep = ep)) for i in j] for j in Common]
 
-def causative(verb, weak, override = False): # str -> str
+def causative(verb, weak = '', override = False): # str -> str
     if verb in irregulars:
         if verb in fc: return fc[verb]
         else: raise VerbFormError("This irregular verb does not have a causative form")
@@ -180,7 +181,8 @@ def causative(verb, weak, override = False): # str -> str
     else: raise VerbFormError("V1, V2, V3 and CtCVV are not assigned causative forms")
 
 def passive(verb):
-    e = 'e' if verb[0] in C and verb[1] in C else ''
+    if verb[0] in V: return "tt" + verb
+    e = 'e' if verb[1] in C else ''
     return 't' + e  + verb
 
 def estimative(verb, override = False):
@@ -188,5 +190,5 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
-print(conjugate("traa",1)) #probleem hnee
+print(conjugate(passive("emmen"))) #probleem hnee
 #print(generate(passive("msee"), 'i'))
