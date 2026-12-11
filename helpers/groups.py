@@ -4,15 +4,15 @@ C=['b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 't
 
 PERSONS=["eene","enti","húe","híe","aħne","entoume","houme"]
 
-RAA=[['riit','riit','raa','raat','riine','riito','raao'],['nra','tra','yra','tra','nraao','traao','yraao'],['ꝁanra', 'ra', 'ꝁalyra', 'ꝁaltra', 'ꝁanraao', 'raao', 'ꝁalyraao']]
+RAA=[['riit','riit','raa','raat','riine','riito','raaw'],['nra','tra','yra','tra','nraaw','traaw','yraaw'],['ꝁanra', 'ra', 'ꝁalyra', 'ꝁaltra', 'ꝁanraaw', 'raaw', 'ꝁalyraaw']]
 
-JEE=[['jiit','jiit','jee','jeet','jiine','jiito','jeeo'],['nji','tji','yji','tji','njiio','tjiio','yjiio','yjiio'],['ꝁanji', 'iije', 'ꝁalyji', 'ꝁaltji', 'ꝁanjiio', 'iijeeo', 'ꝁalyjiio']]
+JEE=[['jiit','jiit','jee','jeet','jiine','jiito','jeew'],['nji','tji','yji','tji','njiiw','tjiiw','yjiiw','yjiiw'],['ꝁanji', 'iije', 'ꝁalyji', 'ꝁaltji', 'ꝁanjiiw', 'iijeew', 'ꝁalyjiiw']]
 
-BEE=[['biit','biit','bee','beet','biine','biito','beeo'],['neebe','teebe','yeebe','teebe','neebeo','teebeo','yeebeo'],['ꝁanneebe', 'eebe', 'ꝁalyeebe', 'ꝁalteebe', 'ꝁanneebeeo', 'eebeeo', 'ꝁalyeebeeo']]
+BEE=[['biit','biit','bee','beet','biine','biito','beew'],['neebe','teebe','yeebe','teebe','neebeo','teebeo','yeebeo'],['ꝁanneebe', 'eebe', 'ꝁalyeebe', 'ꝁalteebe', 'ꝁanneebeew', 'eebeew', 'ꝁalyeebeew']]
 
-KLEE=[['kliit','kliit','klee','kleet','kliine','kliito','kleeo'],['neekel','teekel','yeekel','teekel','neeklo','teeklo','yeeklo'],['ꝁanneekel', 'koul', 'ꝁalyeekel', 'ꝁalteekel', 'ꝁanneeklo', 'koulo', 'ꝁalyeeklo']]
+KLEE=[['kliit','kliit','klee','kleet','kliine','kliito','kleew'],['neekel','teekel','yeekel','teekel','neeklo','teeklo','yeeklo'],['ꝁanneekel', 'koul', 'ꝁalyeekel', 'ꝁalteekel', 'ꝁanneeklo', 'koulo', 'ꝁalyeeklo']]
 
-ꝀĐEE=[['ꝁđiit','ꝁđiit','ꝁđee','ꝁđeet','ꝁđiine','ꝁđiito','ꝁđeeo'],['neeꝁeđ','teeꝁeđ','yeeꝁeđ','teeꝁeđ','neeꝁđo','teeꝁđo','yeeꝁđo'],['ꝁanneeꝁeđ', 'ꝁouđ', 'ꝁalyeeꝁeđ', 'ꝁalteeꝁeđ', 'ꝁanneeꝁđo', 'ꝁouđo', 'ꝁalyeeꝁđo']]
+ꝀĐEE=[['ꝁđiit','ꝁđiit','ꝁđee','ꝁđeet','ꝁđiine','ꝁđiito','ꝁđeew'],['neeꝁeđ','teeꝁeđ','yeeꝁeđ','teeꝁeđ','neeꝁđo','teeꝁđo','yeeꝁđo'],['ꝁanneeꝁeđ', 'ꝁouđ', 'ꝁalyeeꝁeđ', 'ꝁalteeꝁeđ', 'ꝁanneeꝁđo', 'ꝁouđo', 'ꝁalyeeꝁđo']]
 
 WQOF=[['wqoft','wqoft','wqof','woqfet','wqofne','wqofto','woqfo'],['neeqef','teeqef','yeeqef','teeqef','neeqfo','teeqfo','yeeqfo'],['ꝁanneeqef', 'eeqef', 'ꝁalyeeqef', 'ꝁalteeqef', 'ꝁanneeqfo', 'eeqfo', 'ꝁalyeeqfo']]
 

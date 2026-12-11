@@ -132,7 +132,7 @@ WIKI_PAGES = {
                                 "label": "1st-person plural",
                                 "forms": [
                                     {"before": "nens", "highlight": "ee", "after": "w", "input": "e"},
-                                    {"before": "nans", "highlight": "aa", "after": "w", "input": "a", "status": "not correct for nsee"},
+                                    {"before": "nans", "highlight": "aa", "after": "w", "input": "a", "status": "second form is not correct for nsee"},
                                 ],
                             },
                         ],

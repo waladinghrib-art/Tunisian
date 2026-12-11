@@ -89,7 +89,8 @@ def generate(verb, weak , override):
                 *a, b, c, d = verb
                 a = ''.join(a)
                 t = p = a + c + d
-                u = q = verb
+                u = verb + 'e'
+                q = verb
                 r = s = e + verb
             case _: raise VerbFormError("Unknown verb")
 
