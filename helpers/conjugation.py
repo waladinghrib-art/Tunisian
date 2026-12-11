@@ -190,5 +190,5 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
-print(conjugate(passive("emmen"))) #probleem hnee
+#print(conjugate("grhhgft")) #probleem hnee
 #print(generate(passive("msee"), 'i'))

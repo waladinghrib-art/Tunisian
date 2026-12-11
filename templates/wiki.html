@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="{{ html_lang|default('en') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ed">
+    <title>{{ page.title }} | Tunisian Verb Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-mark" aria-hidden="true">ت</span>
+                <span class="brand-name">Tunisian <strong>Verb Lab</strong></span>
+            </a>
+            <a class="header-note help-link" href="{{ url_for('home') }}">Back to conjugator</a>
+        </header>
+
+        <main class="wiki-main">
+            <article class="wiki-card">
+                <p class="eyebrow">MINI WIKI</p>
+                <h1>{{ page.title }}</h1>
+                <p class="wiki-summary">{{ page.summary }}</p>
+
+                {% for section in page.sections %}
+                    <section class="wiki-section">
+                        <h2>{{ section.heading }}</h2>
+                        {% for paragraph in section.paragraphs %}
+                            <p>{{ paragraph }}</p>
+                        {% endfor %}
+                        {% if section.get("items", []) %}
+                            <ul class="wiki-points">
+                                {% for item in section.get("items", []) %}
+                                    <li>
+                                        <strong><code>{{ item.term }}</code></strong>
+                                        <span>{{ item.description }}</span>
+                                        {% if item.examples %}
+                                            <ul class="wiki-examples">
+                                                {% for example in item.examples %}
+                                                    <li>
+                                                        <div class="wiki-example-form">
+                                                            <code>{{ example.verb }}</code>
+                                                            <span aria-hidden="true">→</span>
+                                                            {% for form in example.forms %}
+                                                                {% if form.get("form") %}
+                                                                    <code>{{ form.form }}</code>
+                                                                {% else %}
+                                                                    <code>{{ form.before }}<u>{{ form.highlight }}</u>{{ form.after }}</code>
+                                                                {% endif %}
+                                                                {% if form.get("status") %}
+                                                                    <span class="example-status">{{ form.status }}</span>
+                                                                {% endif %}
+                                                                {% if not loop.last %}<span aria-hidden="true">/</span>{% endif %}
+                                                            {% endfor %}
+                                                        </div>
+                                                        <small>
+                                                            {{ example.label }}; weakness:
+                                                            {% for form in example.forms %}
+                                                                <code>{{ form.input }}</code>{% if not loop.last %} / {% endif %}
+                                                            {% endfor %}
+                                                        </small>
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
+                                        {% endif %}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                        {% if section.get("cvvc_examples", []) %}
+                            <div class="wiki-table-scroll">
+                                <table class="wiki-table">
+                                    <caption class="visually-hidden">CVVC weakness and example forms</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Weakness</th>
+                                            <th scope="col">Infinitive → past / non-past</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for example in section.get("cvvc_examples", []) %}
+                                            <tr>
+                                                <th scope="row"><code>{{ example.weakness }}</code></th>
+                                                <td><code>{{ example.verb }} → {{ example.past }} / {{ example.non_past }}</code></td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% endif %}
+                    </section>
+                {% endfor %}
+
+                <nav class="wiki-related" aria-label="Related topics">
+                    <strong>Related topics</strong>
+                    {% for title, topic in page.related %}
+                        <a class="help-link" href="{{ url_for('wiki', topic=topic) }}">{{ title }}</a>
+                    {% endfor %}
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <span>Tunisian Verb Lab</span>
+            <span>Built for curious language learners</span>
+        </footer>
+    </div>
+</body>
+</html>

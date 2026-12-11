@@ -177,6 +177,29 @@ main {
     padding-top: 3px;
 }
 
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.override-control {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.field-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
 .override-option {
     display: inline-flex;
     align-items: center;
@@ -213,6 +236,29 @@ main {
     margin-bottom: 8px;
     font-size: 13px;
     font-weight: 650;
+}
+
+.field-label-row label {
+    margin-bottom: 0;
+}
+
+.help-link {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: var(--green);
+    text-underline-offset: 3px;
+}
+
+.help-link:hover {
+    color: var(--green-dark);
+    text-decoration-style: solid;
+}
+
+.field-label-row .help-link,
+.override-control > .help-link {
+    flex: 0 0 auto;
+    font-size: 11px;
 }
 
 .optional {
@@ -258,12 +304,35 @@ main {
     transition: background 150ms ease, transform 150ms ease;
 }
 
+.secondary-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px;
+    border: 1px solid #d5e4d9;
+    border-radius: 10px;
+    color: var(--green-dark);
+    background: var(--mint);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 650;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.secondary-button:hover {
+    background: #dcebe1;
+    transform: translateY(-1px);
+}
+
 .submit-button:hover {
     background: var(--green-dark);
     transform: translateY(-1px);
 }
 
 .submit-button:focus-visible,
+.secondary-button:focus-visible,
+.help-link:focus-visible,
 .brand:focus-visible {
     outline: 3px solid var(--gold);
     outline-offset: 3px;
@@ -277,6 +346,23 @@ main {
 
 .results {
     margin-top: 48px;
+}
+
+.derived-results-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    margin-top: 30px;
+}
+
+.derived-results-grid.has-both {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.derived-results {
+    min-width: 0;
+    margin-top: 0;
 }
 
 .results-heading {
@@ -358,6 +444,16 @@ main {
     min-width: 120px;
     color: white;
     background: var(--green);
+}
+
+.conjugation-table thead .group-heading a {
+    color: inherit;
+    text-decoration: underline dotted rgba(255, 255, 255, 0.75);
+    text-underline-offset: 3px;
+}
+
+.conjugation-table thead .group-heading a:hover {
+    text-decoration-style: solid;
 }
 
 .conjugation-table .pronouns th {
@@ -443,6 +539,185 @@ main {
     font-size: 11px;
 }
 
+.wiki-main {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.wiki-card {
+    padding: clamp(24px, 5vw, 42px);
+    border: 1px solid rgba(29, 48, 45, 0.08);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 16px 42px rgba(32, 54, 46, 0.07);
+}
+
+.wiki-card > .eyebrow {
+    margin-bottom: 10px;
+}
+
+.wiki-card h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(34px, 6vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+}
+
+.wiki-summary {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.wiki-section {
+    margin-top: 30px;
+}
+
+.wiki-section h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+}
+
+.wiki-section p {
+    margin: 9px 0 0;
+    color: #43544e;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.wiki-points {
+    display: grid;
+    gap: 10px;
+    margin: 17px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wiki-points > li {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #f7f8f3;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.wiki-points strong {
+    color: var(--green-dark);
+}
+
+.wiki-examples {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 9px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wiki-examples > li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 9px;
+    border-top: 1px solid var(--line);
+}
+
+.wiki-example-form {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--ink);
+}
+
+.wiki-example-form u {
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.example-status {
+    color: var(--danger);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.wiki-examples small {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.wiki-points code,
+.wiki-table code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.95em;
+}
+
+.wiki-table-scroll {
+    overflow-x: auto;
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.wiki-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.wiki-table th,
+.wiki-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.wiki-table thead th {
+    color: var(--green-dark);
+    background: #edf3ee;
+    font-weight: 650;
+}
+
+.wiki-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.wiki-table tbody th {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.wiki-related {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.wiki-related strong {
+    margin-right: 4px;
+}
+
+@media (max-width: 900px) {
+    .derived-results-grid.has-both {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 @media (max-width: 720px) {
     .page-shell {
         width: min(100% - 32px, 560px);
@@ -478,9 +753,18 @@ main {
         gap: 14px;
     }
 
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
     .submit-button {
         width: 100%;
         margin-top: 3px;
+    }
+
+    .secondary-button {
+        width: 100%;
     }
 
     .results {

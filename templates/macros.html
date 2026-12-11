@@ -3,7 +3,9 @@
         <caption class="visually-hidden">Tunisian verb conjugations by person and tense</caption>
         <thead>
             <tr>
-                <th class="group-heading" rowspan="3" scope="col">Group {{ group }}</th>
+                <th class="group-heading" rowspan="3" scope="col">
+                    <a href="{{ url_for('wiki', topic='groups') }}">Group {{ group }}</a>
+                </th>
                 <th colspan="4" scope="colgroup">Singular</th>
                 <th colspan="3" scope="colgroup">Plural</th>
             </tr>
