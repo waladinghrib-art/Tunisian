@@ -1,5 +1,5 @@
-#from groups import *
-from helpers.groups import*
+from groups import *
+#from helpers.groups import*
 
 Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['ꝁan{ep}{s}','{s}','ꝁaly{s}','ꝁalt{s}','ꝁan{ep}{r}o','{r}o','ꝁaly{r}o']]
 
@@ -67,7 +67,7 @@ def generate(verb, weak , override):
                 q = verb
                 t = p = a + wp + d
                 r = s = a + wnp + d
-            case _: raise VerbFormError("Unkown")
+            case _: raise VerbFormError(f"{v} follows an unknown group <{gr}>")
     else:
         match gr:
             case "V1":
@@ -92,7 +92,7 @@ def generate(verb, weak , override):
                 u = verb + 'e'
                 q = verb
                 r = s = e + verb
-            case _: raise VerbFormError("Unknown verb")
+            case _: raise VerbFormError(f"{v} follows an unknown group <{gr}>")
 
     return p, q, r, s, t, u, v
 
@@ -143,10 +143,33 @@ def ep_generate(verb, weak):
 
     return p, q, r, s, t, u, v
 
-def o_to_w (word):
+def refined(word, v):
     word = word.replace('ew','ou').replace('ow','ou').replace('ey','ii') #dipthong collapse
+
     if word[-1] == 'o' and word[-2] in V:
-        word = word[:-1] + 'w'
+        word = word[:-1] + 'w' #compative vowel + w and consonant + o
+    def fill(v):
+        d = {}
+        i = 0
+        j = 0
+        while i<len(v):
+            if i!=len(v)-1 and v[i]=='c':
+                d[j] = (v[i+1], i)
+                j+=1
+            i+=1
+        return d
+    
+    d = fill(v)
+    d_aux = fill(word)
+
+    L = list(word)
+    for j in range(min(len(d), len(d_aux))):
+        if d[j][0] in {'e', 'i'} and d_aux[j][0] not in {'e', 'i'}:
+            L[d_aux[j][1]] = 's'
+        elif d[j][0] not in {'e', 'i'} and d_aux[j][0] in {'e', 'i'}:
+            L[d_aux[j][1]] = 'k'    
+
+    word = ''.join(L)
     return word
 
 # --------- Main Functions -----------
@@ -157,7 +180,7 @@ def conjugate(verb, weak = '', override = False): # str -> list
     p, q, r, s, t, u, v = generate(verb, weak, override)
     #imperative completion diagram
     ep = 'n' if s[0] in V else ''
-    return [[o_to_w(i.format(p = p, q = q, r = r, s = s, t = t, u = u, v = v, ep = ep)) for i in j] for j in Common]
+    return [[refined(i.format(p = p, q = q, r = r, s = s, t = t, u = u, v = v, ep = ep), v) for i in j] for j in Common]
 
 def causative(verb, weak = '', override = False): # str -> str
     if verb in irregulars:
@@ -188,3 +211,5 @@ def estimative(verb, override = False):
     gr = group(verb, override)
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
+
+print(conjugate("sacc", 'e'))
