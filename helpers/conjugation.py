@@ -13,7 +13,7 @@ def valid(char):
         i+=1
     return test
 
-def generate(verb, weak , override):
+def generate(verb, weak, override):
     if verb in f:
         match verb:
             case "raa":
