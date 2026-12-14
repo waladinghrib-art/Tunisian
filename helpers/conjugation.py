@@ -30,7 +30,6 @@ def generate(verb, weak , override):
                 return verb, "woqf", "eeqf", "eeqef", verb, "woqfe", verb
                 
     gr = group(verb, override)
-
     if not gr or not valid(characterize(verb)): raise VerbFormError("Verb failed to be classified by module \"groups\"")
     p = q = r = s = t = u = v = verb
     e = 'e' if verb[0] in C and verb[1] in C else ''
@@ -100,11 +99,13 @@ def ep_generate(verb, weak):
     # non-past : r, s
     # past : t, u, p, q
     e = 'e' if verb[0] in C and verb[1] in C else ''
-    if verb[0:3] == "sta":
+    if verb[:3] == "sta":
+        if len(verb[3:]) == 3:
+            verb+=verb[-1]
         prefix = "sta"; verb = verb[3:]
-    elif verb[0:2] == "st":
+    elif verb[:2] == "st":
         prefix = "st"; verb = verb[2:]
-    elif verb[0:2] == "te":
+    elif verb[:2] == "te":
         prefix = "te"; verb = verb[2:]
     elif verb[0] == 't':
         prefix = "t"; verb = verb[1:]
@@ -117,12 +118,12 @@ def ep_generate(verb, weak):
         case "te" | 't': #automatically implies stem verb is CC-initial resp. CV-initial (maybe V-initial i'll investigate)
             s = "et" + verb # qraa, kteb, staad, hatt, qaal, gadde, facter
             r = "et" + q
-        case _:
+        case "st":
             s = "est" + verb # hatt, qaal, gadde, facter
             r = "est" + q
-        #case _:
-         #   s = "est" + verb #dgaa -> stadga, hmel -> stahmel
-          #  r = "est" + q
+        case _:
+            s = "esta" + verb #dgaa -> sta dga, hmel -> sta hmel
+            r = "esta" + q
     
     def pre(x):
         if prefix[-1] in V:
@@ -134,9 +135,14 @@ def ep_generate(verb, weak):
     
     p = pre(p)
     q = pre(q)
-    if group(verb) == "CCVV" and verb in f:
-        r = f'ettee{verb[0]}{verb[1]}'
-        s = f'ettee{verb[0]}e{verb[1]}'
+    # klee -> etteekel
+    if group(verb) == "CCVV":
+        if verb in f:
+            r = f'ettee{verb[0]}{verb[1]}'
+            s = f'ettee{verb[0]}e{verb[1]}'
+        else:
+            s = s[:-1]
+            v = v[:-1]
     t = pre(t)
     u = pre(u)
     v = pre(v)
@@ -212,4 +218,4 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
-print(conjugate("sacc", 'e'))
+print(conjugate("stratiife", override = True))

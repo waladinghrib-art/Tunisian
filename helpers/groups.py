@@ -31,10 +31,11 @@ irregulars = ["klee","ꝁđee","raa","bee","jee","wqof"]
 characterize = lambda verb : ''.join(['C' if i in C else ('V' if i in V else i) for i in verb])
  
 def group(verb, override = False): #str -> str
-    verb = verb.lower()
 
     #naughty empty input
     if not verb: return ''
+
+    verb = verb.lower()
 
     #irregular verbs
     if verb in irregulars: return characterize(verb)
@@ -45,8 +46,7 @@ def group(verb, override = False): #str -> str
     #and is NEITHER passive or estimative, there is override and loop never takes place
     if not override:
         if verb[:3] == "sta":
-            if len(verb[3:]) == 3:
-                verb += verb[-1]
+            if len(verb[3:]) == 3: return "ECCVV"
             elif group(verb[3:], True): return 'E' + group(verb[3:], True)
         elif verb[:2] == "st" and group(verb[2:], True):
             return 'E' + group(verb[2:], True)
