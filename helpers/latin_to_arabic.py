@@ -17,3 +17,7 @@ def lattoar(answer):
 	#places tashkil on those aesthetically-added vowel letters
 	x = x.replace('اِا','آ').replace('يُو','يو').replace('اُو','او')
 	return x
+
+D = [['tensiit', 'tensiit', 'tensee', 'tenseet', 'tensiine', 'tensiito', 'tenseew'], ['netnsee', 'tetnsee', 'yetnsee', 'tetnsee', 'netnseew', 'tetnseew', 'yetnseew'], ['ꝁannetnsee', 'etnsee', 'ꝁalyetnsee', 'ꝁaltetnsee', 'ꝁannetnseew', 'etnseew', 'ꝁalyetnseew']]
+
+print([[lattoar(i) for i in j] for j in D])

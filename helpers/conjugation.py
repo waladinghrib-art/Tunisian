@@ -140,9 +140,7 @@ def ep_generate(verb, weak):
         if verb in f:
             r = f'ettee{verb[0]}{verb[1]}'
             s = f'ettee{verb[0]}e{verb[1]}'
-        else:
-            s = s[:-1]
-            v = v[:-1]
+        #else: s = s[:-1]; v = v[:-1]
     t = pre(t)
     u = pre(u)
     v = pre(v)
@@ -217,4 +215,4 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
-print(conjugate(causative("slaĝ", override = True)))
+print(conjugate(passive("nsee")))
