@@ -111,7 +111,7 @@ def ep_generate(verb, weak):
         prefix = "t"; verb = verb[1:]
     else: return (None for _ in range(7))
     #if verb in fp: return fp[verb]
-    # teqra -> netqra; tra -> netra; stfeed -> nestfeed; stagref -> nestagref; glee -> stagle -> nestagle
+    # teqraa -> netqra; traa -> netra; stfeed -> nestfeed; stagref -> nestagref; glee -> stagle -> nestagle
     # tekteb -> netkteb/
     p, q, _, _, t, u, v = list(generate(verb, weak, True))
     match prefix:
@@ -150,7 +150,7 @@ def ep_generate(verb, weak):
     return p, q, r, s, t, u, v
 
 def refined(word, v):
-    word = word.replace('ew','ou').replace('ow','ou').replace('ey','ii') #dipthong collapse
+    word = word.replace('ew','ou').replace('ow','ou').replace('ey','ii').replace('eĝ', 'aĝ').replace('eħ', 'aħ') #dipthong collapse
 
     if word[-1] == 'o' and word[-2] in V:
         word = word[:-1] + 'w' #compative vowel + w and consonant + o
@@ -175,8 +175,7 @@ def refined(word, v):
         elif d[j][0] not in {'e', 'i'} and d_aux[j][0] in {'e', 'i'}:
             L[d_aux[j][1]] = 'k'    
 
-    word = ''.join(L)
-    return word
+    return ''.join(L)
 
 # --------- Main Functions -----------
 
@@ -218,4 +217,4 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
-print(conjugate("stratiife", override = True))
+print(conjugate(causative("slaĝ", override = True)))
