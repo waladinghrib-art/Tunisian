@@ -1,6 +1,6 @@
 c={'b':'ب', 'd':'د', 'f':'ف', 'g':'ڨ', 'h':'ه', 'j':'ج', 'k':'ك', 'l':'ل', 'm':'م', 'n':'ن', 'p':'پ', 'q':'ق', 'r':'ر', 's':'س', 't':'ت', 'v':'ڥ', 'w':'و', 'x':'كس', 'y':'ي', 'z':'ز', 'đ':'ذ', 'ğ':'غ', 'ĝ':'ع', 'ġ':'ء', 'ħ':'ح', 'ꝁ':'خ', 'ş':'ش', 'ŧ':'ث', 'ḍ':'ض', 'ṣ':'ص', 'ṭ':'ط','ď':'ظ'}
 v={'a':'َ','e':'ِ','ä':'ً','i':'ٍ','o':'ُ','u':'ٌ','í':'ِيّ','ú':'ُوّ'}
-long={'ََ':'َا','ِِ':'ِا','ٍٍ':'ِي','ُُ':'ُا','ٌٌ':'ٌو','ٌُ':'ُو'}
+long={'ََ':'َا','ِِ':'ِا','ٍٍ':'ِي','ُُ':'ُو','ٌٌ':'ٌو','ٌُ':'ُو'}
 final={'ِ':'ا','ُ':'ُو','ٍ':'ِي', 'َ':'َا'}
 conv=c|v
 
@@ -18,6 +18,4 @@ def lattoar(answer):
 	x = x.replace('اِا','آ').replace('يُو','يو').replace('اُو','او')
 	return x
 
-D = [['tensiit', 'tensiit', 'tensee', 'tenseet', 'tensiine', 'tensiito', 'tenseew'], ['netnsee', 'tetnsee', 'yetnsee', 'tetnsee', 'netnseew', 'tetnseew', 'yetnseew'], ['ꝁannetnsee', 'etnsee', 'ꝁalyetnsee', 'ꝁaltetnsee', 'ꝁannetnseew', 'etnseew', 'ꝁalyetnseew']]
-
-print([[lattoar(i) for i in j] for j in D])
+print(lattoar('noostra'))
