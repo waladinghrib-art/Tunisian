@@ -1,7 +1,7 @@
 import os
 from flask import Flask, abort, render_template, request
 from helpers.verbs import verb
-from helpers.conjugation import VerbFormError, causative, conjugate, passive
+from helpers.conjugation import VerbFormError, causative, conjugate, numbers_to_letters, passive
 from helpers.groups import group as get_group
 
 app = Flask(__name__)
@@ -187,7 +187,7 @@ def home():
     can_causative = False
 
     if request.method == "POST":
-        verb_input = request.form.get("verb_input", "").strip().lower()
+        verb_input = numbers_to_letters(request.form.get("verb_input", "").strip().lower())
         weakness = request.form.get("weakness", "").strip().lower()
         override = request.form.get("override") == "1"
         form_action = request.form.get("form_action", "active")

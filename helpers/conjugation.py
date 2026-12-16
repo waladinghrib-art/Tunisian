@@ -146,6 +146,12 @@ def ep_generate(verb, weak):
 
     return p, q, r, s, t, u, v
 
+#numbers typed in place of latin auxiliary letters (missing on most keyboards)
+number_componsate = {'2':'ġ','3':'ĝ', '4':'đ', '5': 'ꝁ', '7':'ħ', '8':'ğ'}
+
+def numbers_to_letters(text):
+    return ''.join(number_componsate.get(ch, ch) for ch in text)
+
 def refined(word, v):
     #dipthong collapse
     for glide in range(1,len(word)):
