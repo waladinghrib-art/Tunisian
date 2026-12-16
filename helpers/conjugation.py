@@ -97,7 +97,6 @@ def generate(verb, weak, override):
 def ep_generate(verb, weak):
     # non-past : r, s
     # past : t, u, p, q
-    e = 'e' if verb[0] in C and verb[1] in C else ''
     if verb[:3] == "sta":
         if len(verb[3:]) == 3:
             verb+=verb[-1]
@@ -225,5 +224,3 @@ def estimative(verb, override = False):
     gr = group(verb, override)
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
-
-print(conjugate("wsol"))

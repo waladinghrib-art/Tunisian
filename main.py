@@ -14,6 +14,16 @@ def arabic_script(text, alif_maqsura=False):
     return lattoar(text, alif_maqsura)
 
 
+def get_public(verb, override):
+#just to anchor irregular verbs to exixting verb groups
+    match verb:
+        case "raa" | "bee":
+            return "CCVV"
+        case "jee":
+            return "CVVC"
+        case _: return get_group(verb, override)
+
+
 WIKI_PAGES = {
     "groups": {
         "title": "Verb groups",
@@ -208,12 +218,12 @@ def home():
         if verb_input:
             try:
                 result = verb(verb_input, weakness, override)
-                group = result.group
+                group = get_public(verb_input, override)
                 L = result.L
                 try:
                     causative_verb = causative(verb_input, weakness, override)
                     causative_L = conjugate(causative_verb, weakness, override)
-                    causative_group = get_group(causative_verb, override)
+                    causative_group = get_public(causative_verb, override)
                     can_causative = True
                 except (ValueError, KeyError, IndexError, VerbFormError):
                     causative_L = None
@@ -234,7 +244,7 @@ def home():
                 if show_passive:
                     passive_verb = passive(verb_input)
                     passive_L = conjugate(passive_verb, weakness, override)
-                    passive_group = get_group(passive_verb, override)
+                    passive_group = get_public(passive_verb, override)
                 #a, b, c = L
                 #front(a, "Past")
                 #front(b, "Non-past")

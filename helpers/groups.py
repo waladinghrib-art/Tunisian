@@ -6,7 +6,7 @@ PERSONS=["eene","enti","húe","híe","aħne","entoume","houme"]
 
 RAA=[['riit','riit','raa','raat','riine','riito','raaw'],['nra','tra','yra','tra','nraaw','traaw','yraaw'],['ꝁanra', 'ra', 'ꝁalyra', 'ꝁaltra', 'ꝁanraaw', 'raaw', 'ꝁalyraaw']]
 
-JEE=[['jiit','jiit','jee','jeet','jiine','jiito','jeew'],['nji','tji','yji','tji','njiiw','tjiiw','yjiiw','yjiiw'],['ꝁanji', 'iije', 'ꝁalyji', 'ꝁaltji', 'ꝁanjiiw', 'iijeew', 'ꝁalyjiiw']]
+JEE=[['jiit','jiit','jee','jeet','jiine','jiito','jeew'],['nji','tji','yji','tji','njiiw','tjiiw','yjiiw'],['ꝁanji', 'iije', 'ꝁalyji', 'ꝁaltji', 'ꝁanjiiw', 'iijeew', 'ꝁalyjiiw']]
 
 BEE=[['biit','biit','bee','beet','biine','biito','beew'],['neebe','teebe','yeebe','teebe','neebeo','teebeo','yeebeo'],['ꝁanneebe', 'eebe', 'ꝁalyeebe', 'ꝁalteebe', 'ꝁanneebeew', 'eebeew', 'ꝁalyeebeew']]
 
