@@ -148,10 +148,17 @@ def ep_generate(verb, weak):
     return p, q, r, s, t, u, v
 
 def refined(word, v):
-    word = word.replace('ew','ou').replace('ow','ou').replace('ey','ii').replace('eĝ', 'aĝ').replace('eħ', 'aħ') #dipthong collapse
+    #dipthong collapse
+    for glide in range(1,len(word)):
+        if word[glide-1] in V and word[glide] in {'w', 'y'}:
+            if glide>1:
+                if word[glide-2]!= word[glide-1]:
+                    word = word.replace(f'{word[glide-1]}w', 'ou').replace(f'{word[glide-1]}y', 'ii') 
+    word = word.replace('eĝ', 'aĝ').replace('eħ', 'aħ')
 
     if word[-1] == 'o' and word[-2] in V:
         word = word[:-1] + 'w' #compative vowel + w and consonant + o
+        
     def fill(v):
         d = {}
         i = 0
@@ -215,4 +222,4 @@ def estimative(verb, override = False):
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
 
-print(conjugate(passive("nsee")))
+print(conjugate("wsol"))
