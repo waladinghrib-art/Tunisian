@@ -192,6 +192,43 @@ main {
     gap: 12px;
 }
 
+.arabic-display-options {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 7px 12px 11px;
+    border: 1px solid #dce7dc;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #f8faf6, #eef5ef);
+}
+
+.arabic-display-options legend {
+    padding: 0 6px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.arabic-display-options .form-option {
+    align-items: flex-start;
+    padding: 7px 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+
+.arabic-display-options .form-option:hover {
+    border-color: #e1e9df;
+    background: rgba(255, 254, 250, 0.82);
+}
+
+.arabic-display-options .form-option input {
+    margin: 2px 0 0;
+}
+
 .field-label-row {
     display: flex;
     align-items: baseline;
@@ -200,31 +237,31 @@ main {
     margin-bottom: 8px;
 }
 
-.override-option {
+.form-option {
     display: inline-flex;
     align-items: center;
     gap: 10px;
     cursor: pointer;
 }
 
-.override-option input {
+.form-option input {
     width: 17px;
     height: 17px;
     flex: 0 0 auto;
     accent-color: var(--green);
 }
 
-.override-option strong,
-.override-option small {
+.form-option strong,
+.form-option small {
     display: block;
 }
 
-.override-option strong {
+.form-option strong {
     font-size: 13px;
     font-weight: 650;
 }
 
-.override-option small {
+.form-option small {
     margin-top: 3px;
     color: var(--muted);
     font-size: 11px;
@@ -491,8 +528,24 @@ main {
     font-size: 14px;
 }
 
+.arabic-form {
+    display: block;
+    margin-top: 3px;
+    font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+    font-size: 1.2em;
+    line-height: 1.5;
+}
+
 .conjugation-table tbody tr:hover td {
     background: #f8faf6;
+}
+
+.conjugation-table tbody tr.complementary-imperative > td:not(:nth-child(3)):not(:nth-child(7)) {
+    background: #faf5e9;
+}
+
+.conjugation-table tbody tr.complementary-imperative:hover > td:not(:nth-child(3)):not(:nth-child(7)) {
+    background: #f4eddd;
 }
 
 .empty-state {

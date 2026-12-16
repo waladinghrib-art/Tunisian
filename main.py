@@ -4,8 +4,15 @@ from helpers.verbs import verb
 from helpers.conjugation import VerbFormError, causative, conjugate, passive, numbers_to_letters
 from helpers.conjugation import VerbFormError, causative, conjugate, numbers_to_letters, passive
 from helpers.groups import group as get_group
+from helpers.latin_to_arabic import lattoar
 
 app = Flask(__name__)
+
+
+@app.template_filter("arabic")
+def arabic_script(text, alif_maqsura=False):
+    return lattoar(text, alif_maqsura)
+
 
 WIKI_PAGES = {
     "groups": {
@@ -186,11 +193,15 @@ def home():
     causative_L = None
     causative_group = None
     can_causative = False
+    show_arabic = False
+    alif_maqsura = False
 
     if request.method == "POST":
         verb_input = numbers_to_letters(request.form.get("verb_input", "").strip().lower())
         weakness = request.form.get("weakness", "").strip().lower()
         override = request.form.get("override") == "1"
+        show_arabic = request.form.get("show_arabic") == "1"
+        alif_maqsura = request.form.get("alif_maqsura") == "1"
         form_action = request.form.get("form_action", "active")
         show_passive = request.form.get("show_passive") == "1"
         show_causative = request.form.get("show_causative") == "1"
@@ -241,6 +252,8 @@ def home():
         L=L,
         error=error,
         override=override,
+        show_arabic=show_arabic,
+        alif_maqsura=alif_maqsura,
         show_passive=show_passive,
         show_causative=show_causative,
         passive_L=passive_L,

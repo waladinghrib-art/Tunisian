@@ -57,6 +57,8 @@ def group(verb, override = False): #str -> str
     #regular 1 to 7 groups + CtCVV
     c = characterize(verb)
     if len(verb) == 4 or c == "CCCVV":
+        if c == "VCCV":
+            return "V1"
         return c #CCCVV included
     elif len(verb)>4: #CV, CVC,VVC
         if c[-2:] == 'CV':

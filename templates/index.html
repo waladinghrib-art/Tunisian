@@ -65,7 +65,7 @@
                     </div>
                     <div class="form-options">
                         <div class="override-control">
-                            <label class="override-option" for="override">
+                            <label class="form-option" for="override">
                                 <input
                                     id="override"
                                     type="checkbox"
@@ -80,6 +80,35 @@
                             </label>
                             <a class="help-link" href="{{ url_for('wiki', topic='override') }}">About override</a>
                         </div>
+                        <fieldset class="arabic-display-options">
+                            <legend>Arabic script</legend>
+                            <label class="form-option" for="show-arabic">
+                                <input
+                                    id="show-arabic"
+                                    type="checkbox"
+                                    name="show_arabic"
+                                    value="1"
+                                    {% if show_arabic %}checked{% endif %}
+                                >
+                                <span>
+                                    <strong>Show Arabic script</strong>
+                                    <small>Display Arabic alongside each transliterated form.</small>
+                                </span>
+                            </label>
+                            <label class="form-option" for="alif-maqsura">
+                                <input
+                                    id="alif-maqsura"
+                                    type="checkbox"
+                                    name="alif_maqsura"
+                                    value="1"
+                                    {% if alif_maqsura %}checked{% endif %}
+                                >
+                                <span>
+                                    <strong>Use alif maqsura for singular forms</strong>
+                                    <small>Change final ا to ى for 1st-, 2nd-, and 3rd-person singulars.</small>
+                                </span>
+                            </label>
+                        </fieldset>
                         <div class="form-actions">
                             <button
                                 class="secondary-button"
@@ -125,7 +154,7 @@
                         {% endif %}
                     </div>
                     <div class="table-scroll">
-                        {{ render_table(group, L) }}
+                        {{ render_table(group, L, show_arabic, alif_maqsura) }}
                     </div>
                 </section>
                 {% if passive_L or causative_L %}
@@ -140,7 +169,7 @@
                                     <a class="group-badge help-link" href="{{ url_for('wiki', topic='groups') }}">Group <strong>{{ passive_group }}</strong></a>
                                 </div>
                                 <div class="table-scroll">
-                                    {{ render_table(passive_group, passive_L) }}
+                                    {{ render_table(passive_group, passive_L, show_arabic, alif_maqsura) }}
                                 </div>
                             </section>
                         {% endif %}
@@ -154,7 +183,7 @@
                                     <a class="group-badge help-link" href="{{ url_for('wiki', topic='groups') }}">Group <strong>{{ causative_group }}</strong></a>
                                 </div>
                                 <div class="table-scroll">
-                                    {{ render_table(causative_group, causative_L) }}
+                                    {{ render_table(causative_group, causative_L, show_arabic, alif_maqsura) }}
                                 </div>
                             </section>
                         {% endif %}

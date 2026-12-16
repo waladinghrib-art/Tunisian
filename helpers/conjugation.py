@@ -35,7 +35,7 @@ def generate(verb, weak, override):
     if gr[0] in {'E', 'P'}:
         p, q, r, s, t, u, v = ep_generate(verb, weak)
     
-    elif len(verb) == 4 or gr == "CCCVV":
+    elif len(gr) == 4 or gr == "CCCVV":
         if gr == "CCCVV":
             a, k, b, c, d = verb
             a+=k
@@ -180,6 +180,11 @@ def refined(word, v):
             L[d_aux[j][1]] = 'k'    
 
     return ''.join(L)
+
+number_componsate = {'2':'ġ','3':'ĝ', '4':'đ', '5': 'ꝁ', '7':'ħ', '8':'ğ'}
+
+def numbers_to_letters(text):
+    return ''.join(number_componsate[ch] if ch in number_componsate else ch for ch in text)
 
 # --------- Main Functions -----------
 
