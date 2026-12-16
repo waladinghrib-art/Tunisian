@@ -20,7 +20,7 @@ f={"klee":KLEE,"ꝁđee":ꝀĐEE,"raa":RAA,"jee":JEE, "wqof":WQOF, "bee":BEE}
 
 fp={'raa':'traa', 'jee':'tjee'}
 
-fc={'raa':'warra','jee':'jayye','klee':'wakkel','ꝁđee':'waꝁꝁeđ'}
+fc={'raa':'warra','jee':'jayye','klee':'wakkel','ꝁđee':'waꝁꝁeđ','wqof':'waqqef'}
 
 g={"oa":('o','aa'),"oi":('o','ii'),'ee':('e','ee'),'ou':('o','ou'),'ei':('e','ii')}
 
