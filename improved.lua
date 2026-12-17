@@ -436,7 +436,7 @@ local function refined(word, v)
 
   --dipthong collapse
   for glide = 2, mw.ustring.len(word) do
-    if V[mw.ustring.sub(word, glide - 1, glide - 1)] and ({ ['w'] = true, ['y'] = true })[mw.ustring.sub(word, glide, glide)] then
+    if ({ ['e'] = true, ['o'] = true })[mw.ustring.sub(word, glide - 1, glide - 1)] and ({ ['w'] = true, ['y'] = true })[mw.ustring.sub(word, glide, glide)] then
       if glide > 2 then
         if mw.ustring.sub(word, glide - 2, glide - 2) ~= mw.ustring.sub(word, glide - 1, glide - 1) then
           word = mw.ustring.gsub(word, (mw.ustring.sub(word, glide - 1, glide - 1) .. 'w'), 'ou');
