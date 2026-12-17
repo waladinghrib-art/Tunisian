@@ -7,7 +7,7 @@ arabic_consonants = {letter: latin for latin, letter in c.items() if len(letter)
 arabic_consonants.update({'أ': 'ġ', 'إ': 'ġ', 'ؤ': 'ġ', 'ئ': 'ġ'})
 
 def arabic_consonants_to_latin(text):
-	return ''.join(arabic_consonants.get(letter, letter) for letter in text)
+	return ''.join(arabic_consonants[letter] if letter in arabic_consonants else letter for letter in text)
 
 def lattoar(answer, alif_maqsura=False):
 	if not answer: return ''
