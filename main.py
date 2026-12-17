@@ -1,10 +1,9 @@
 import os
 from flask import Flask, abort, render_template, request
 from helpers.verbs import verb
-from helpers.conjugation import VerbFormError, causative, conjugate, passive, numbers_to_letters
-from helpers.conjugation import VerbFormError, causative, conjugate, numbers_to_letters, passive
+from helpers.conjugation import VerbFormError, causative, conjugate, number_componsate, numbers_to_letters, passive
 from helpers.groups import group as get_group
-from helpers.latin_to_arabic import lattoar
+from helpers.latin_to_arabic import arabic_consonants_to_latin, lattoar
 
 app = Flask(__name__)
 
@@ -189,6 +188,84 @@ def wiki(topic):
     return render_template("wiki.html", html_lang="en", page=page)
 
 
+@app.route("/examples")
+def examples():
+    def build_example(details):
+        spelling = details["spelling"]
+        weakness = details.get("weakness", "")
+        result = verb(spelling, weakness)
+        return {
+            **details,
+            "forms": result.L,
+            "group": get_public(spelling, False),
+        }
+
+    featured = build_example({
+        "spelling": "kteb",
+        "weakness": "",
+    })
+    long_vowel_examples = [
+        build_example({
+            "spelling": "mşee",
+            "weakness": "i",
+            "prefix": "mş",
+            "long_vowel": "ee",
+            "short_spelling": "mşe",
+            "note": "Keep both vowels in the verb spelling; weakness i corresponds to the final -i in the non-past form.",
+        }),
+        build_example({
+            "spelling": "nsee",
+            "weakness": "e",
+            "prefix": "ns",
+            "long_vowel": "ee",
+            "short_spelling": "nse",
+            "note": "The long ee belongs in the entered form; weakness e corresponds to the final -e in the non-past form.",
+        }),
+        build_example({
+            "spelling": "qraa",
+            "weakness": "a",
+            "prefix": "qr",
+            "long_vowel": "aa",
+            "short_spelling": "qra",
+            "note": "Keep the final aa in the verb spelling; weakness a corresponds to the final -a in the non-past form.",
+        }),
+        build_example({
+            "spelling": "jree",
+            "weakness": "i",
+            "prefix": "jr",
+            "long_vowel": "ee",
+            "short_spelling": "jre",
+            "note": "Keep both vowels; weakness i corresponds to the final -i in the non-past form.",
+        }),
+    ]
+    final_vowel_examples = [
+        build_example({"spelling": "ĝadde", "highlight_sequence": "ee"}),
+        build_example({"spelling": "ĝadda", "highlight_sequence": "aa"}),
+    ]
+    parameter_examples = [
+        build_example({
+            "spelling": "klee",
+            "weakness": "",
+            "note": "This irregular verb has a stored paradigm, so leave weakness blank.",
+        }),
+        build_example({
+            "spelling": "bnee",
+            "weakness": "i",
+            "note": "This regular pattern needs weakness i to build its stems.",
+        }),
+    ]
+
+    return render_template(
+        "examples.html",
+        html_lang="en",
+        featured=featured,
+        long_vowel_examples=long_vowel_examples,
+        final_vowel_examples=final_vowel_examples,
+        parameter_examples=parameter_examples,
+        number_spellings=number_componsate.items(),
+    )
+
+
 @app.route("/", methods=["GET", "POST"])
 def home():
     error = None
@@ -203,14 +280,16 @@ def home():
     causative_L = None
     causative_group = None
     can_causative = False
-    show_arabic = False
+    show_arabic = True
     alif_maqsura = False
 
     if request.method == "POST":
-        verb_input = numbers_to_letters(request.form.get("verb_input", "").strip().lower())
+        raw_verb_input = request.form.get("verb_input", "").strip().lower()
+        verb_input = arabic_consonants_to_latin(numbers_to_letters(raw_verb_input))
         weakness = request.form.get("weakness", "").strip().lower()
         override = request.form.get("override") == "1"
-        show_arabic = request.form.get("show_arabic") == "1"
+        if "show_arabic" in request.form:
+            show_arabic = "1" in request.form.getlist("show_arabic")
         alif_maqsura = request.form.get("alif_maqsura") == "1"
         form_action = request.form.get("form_action", "active")
         show_passive = request.form.get("show_passive") == "1"

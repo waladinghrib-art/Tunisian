@@ -1,0 +1,192 @@
+{% from "macros.html" import render_table %}
+<!doctype html>
+<html lang="{{ html_lang|default('en') }}" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171820">
+    <title>How to enter verbs | Tunisian Verb Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='theme.js') }}" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-mark" aria-hidden="true">ت</span>
+                <span class="brand-name">Tunisian <strong>Verb Lab</strong></span>
+            </a>
+            <nav class="header-nav" aria-label="Main navigation">
+                <a class="header-note help-link" href="{{ url_for('home') }}">Back to conjugator</a>
+                {% include "theme_picker.html" %}
+            </nav>
+        </header>
+
+        <main class="wiki-main examples-main">
+            <article class="wiki-card">
+                <p class="eyebrow">LEARN BY EXAMPLE</p>
+                <h1>How to enter a verb</h1>
+                <p class="wiki-summary">Use the verb's 3rd-person singular masculine past form as its base spelling. The examples below show what to type and which parameters the conjugator needs.</p>
+
+                <section class="example-feature">
+                    <div class="example-feature-copy">
+                        <span class="example-step">01 · START HERE</span>
+                        <h2>Enter <code>kteb</code></h2>
+                        <p>Look at the highlighted cell: third-person singular masculine, past tense. That is the form to enter as the verb's base spelling.</p>
+                        <div class="example-controls">
+                            <span class="example-setting"><span>Verb</span><code>kteb</code></span>
+                            <span class="example-setting"><span>Weakness</span><code>none</code></span>
+                            <form method="POST" action="{{ url_for('home') }}">
+                                <input type="hidden" name="verb_input" value="{{ featured.spelling }}">
+                                <input type="hidden" name="weakness" value="{{ featured.weakness }}">
+                                <input type="hidden" name="form_action" value="active">
+                                <button class="example-button" type="submit">Try kteb in the conjugator</button>
+                            </form>
+                        </div>
+                        <p class="example-hint">The other forms are blurred here to keep your attention on the base form.</p>
+                    </div>
+                    <div class="table-scroll example-table">
+                        {{ render_table(featured.group, featured.forms, false, false, true) }}
+                    </div>
+                </section>
+
+                <section class="wiki-section">
+                    <h2>Keep long vowels in the spelling</h2>
+                    <p>These verbs need both written vowels. The weakness value is a separate instruction for building their forms; it does not replace the spelling of the verb.</p>
+                    <p class="example-legend">
+                        <span><u class="long-vowel-mark">VV</u> doubled vowel in the spelling</span>
+                        <span><u class="weakness-mark">a</u> weakness and its matching non-past ending</span>
+                    </p>
+                    <div class="example-grid">
+                        {% for example in long_vowel_examples %}
+                            <article class="example-verb-card">
+                                <div class="example-verb-heading">
+                                    <span class="group-badge">Group <strong>{{ example.group }}</strong></span>
+                                    <form method="POST" action="{{ url_for('home') }}">
+                                        <input type="hidden" name="verb_input" value="{{ example.spelling }}">
+                                        <input type="hidden" name="weakness" value="{{ example.weakness }}">
+                                        <input type="hidden" name="form_action" value="active">
+                                        <button class="example-try-link" type="submit">Try it →</button>
+                                    </form>
+                                </div>
+                                <p class="example-spelling">
+                                    Enter <code>{{ example.prefix }}<u class="long-vowel-mark">{{ example.long_vowel }}</u></code>
+                                </p>
+                                <p class="example-parameter">Weakness <code class="weakness-mark">{{ example.weakness }}</code></p>
+                                <p>{{ example.note }}</p>
+                                <div class="example-outputs">
+                                    <span><small>Past, 1st person</small><code>{{ example.forms[0][0] }}</code></span>
+                                    {% set nonpast_first = example.forms[1][0] %}
+                                    <span>
+                                        <small>Non-past, 1st person</small>
+                                        <code>{{ nonpast_first[:-1] }}<u class="weakness-implication">{{ nonpast_first[-1] }}</u></code>
+                                    </span>
+                                </div>
+                                <p class="example-warning">Too-short spelling <code>{{ example.short_spelling }}</code> is not a supported pattern.</p>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <section class="wiki-section">
+                    <h2>A final <code>e</code> is not the same as <code>a</code></h2>
+                    <p>Compare the forms the conjugator builds. If you mean the forms with <code>ee</code>, enter <code>ĝadde</code>, not <code>ĝadda</code>.</p>
+                    <div class="example-grid final-vowel-grid">
+                        {% for example in final_vowel_examples %}
+                            <article class="example-verb-card{% if loop.first %} preferred-example{% else %} incorrect-example{% endif %}">
+                                <div class="example-verb-heading">
+                                    <span class="example-spelling">
+                                        <code>{{ example.spelling[:-1] }}<u class="{% if loop.first %}correct-ending{% else %}incorrect-ending{% endif %}">{{ example.spelling[-1] }}</u></code>
+                                    </span>
+                                    <span class="group-badge">Group <strong>{{ example.group }}</strong></span>
+                                </div>
+                                <p class="example-verdict">{% if loop.first %}Preferred for the ee forms{% else %}This spelling produces aa{% endif %}</p>
+                                <p>Weakness <code>none</code></p>
+                                <div class="example-outputs">
+                                    {% set feminine_past = example.forms[0][3] %}
+                                    {% set plural_past = example.forms[0][6] %}
+                                    <span>
+                                        <small>Past, 3rd-person feminine</small>
+                                        <code>{{ feminine_past.split(example.highlight_sequence, 1)[0] }}<u class="{% if loop.first %}correct-ending{% else %}incorrect-ending{% endif %}">{{ example.highlight_sequence }}</u>{{ feminine_past.split(example.highlight_sequence, 1)[1] }}</code>
+                                    </span>
+                                    <span>
+                                        <small>Past, 3rd-person plural</small>
+                                        <code>{{ plural_past.split(example.highlight_sequence, 1)[0] }}<u class="{% if loop.first %}correct-ending{% else %}incorrect-ending{% endif %}">{{ example.highlight_sequence }}</u>{{ plural_past.split(example.highlight_sequence, 1)[1] }}</code>
+                                    </span>
+                                </div>
+                                <form method="POST" action="{{ url_for('home') }}">
+                                    <input type="hidden" name="verb_input" value="{{ example.spelling }}">
+                                    <input type="hidden" name="weakness" value="">
+                                    <input type="hidden" name="form_action" value="active">
+                                    <button class="example-try-link" type="submit">Try {{ example.spelling }} →</button>
+                                </form>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <section class="wiki-section">
+                    <h2>Some verbs need a weakness value; others don't</h2>
+                    <div class="example-grid">
+                        {% for example in parameter_examples %}
+                            <article class="example-verb-card">
+                                <div class="example-verb-heading">
+                                    <span class="example-spelling"><code>{{ example.spelling }}</code></span>
+                                    <span class="group-badge">Group <strong>{{ example.group }}</strong></span>
+                                </div>
+                                <p>
+                                    Weakness
+                                    <code{% if example.weakness %} class="weakness-mark"{% endif %}>{{ example.weakness or "none" }}</code>
+                                </p>
+                                <p>{{ example.note }}</p>
+                                <div class="example-outputs">
+                                    <span><small>Past, 1st person</small><code>{{ example.forms[0][0] }}</code></span>
+                                    {% set nonpast_first = example.forms[1][0] %}
+                                    <span>
+                                        <small>Non-past, 1st person</small>
+                                        <code>{% if example.weakness %}{{ nonpast_first[:-1] }}<u class="weakness-implication">{{ nonpast_first[-1] }}</u>{% else %}{{ nonpast_first }}{% endif %}</code>
+                                    </span>
+                                </div>
+                                <form method="POST" action="{{ url_for('home') }}">
+                                    <input type="hidden" name="verb_input" value="{{ example.spelling }}">
+                                    <input type="hidden" name="weakness" value="{{ example.weakness }}">
+                                    <input type="hidden" name="form_action" value="active">
+                                    <button class="example-try-link" type="submit">Try {{ example.spelling }} →</button>
+                                </form>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <section class="wiki-section">
+                    <h2>Number shortcuts for special letters</h2>
+                    <p>You can type these numbers instead of the corresponding transliteration letter. Arabic consonants can also be mixed with Latin vowels (for example, ثraa becomes ŧraa).</p>
+                    <div class="wiki-table-scroll">
+                        <table class="wiki-table number-shortcuts">
+                            <caption class="visually-hidden">Number shortcuts for transliteration letters</caption>
+                            <thead><tr><th scope="col">Type</th><th scope="col">Letter</th></tr></thead>
+                            <tbody>
+                                {% for number, letter in number_spellings %}
+                                    <tr><th scope="row"><code>{{ number }}</code></th><td><code>{{ letter }}</code></td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <nav class="wiki-related" aria-label="Related topics">
+                    <strong>More help</strong>
+                    <a class="help-link" href="{{ url_for('wiki', topic='groups') }}">Verb groups</a>
+                    <a class="help-link" href="{{ url_for('wiki', topic='weakness') }}">Weakness</a>
+                    <a class="help-link" href="{{ url_for('home') }}">Try a verb</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <span>Tunisian Verb Lab</span>
+            <span>Built for curious language learners</span>
+        </footer>
+    </div>
+</body>
+</html>

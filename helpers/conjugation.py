@@ -180,7 +180,7 @@ def refined(word, v):
 
     return ''.join(L)
 
-number_componsate = {'2':'ġ','3':'ĝ', '4':'đ', '5': 'ꝁ', '7':'ħ', '8':'ğ'}
+number_componsate = {'2':'ġ','3':'ĝ', '4':'đ', '5': 'ꝁ', '6': 'ŧ', '7':'ħ', '8':'ğ', '9':'ş'}
 
 def numbers_to_letters(text):
     return ''.join(number_componsate[ch] if ch in number_componsate else ch for ch in text)

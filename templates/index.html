@@ -1,12 +1,13 @@
 {% from "macros.html" import render_table %}
 <!doctype html>
-<html lang="{{ html_lang|default('en') }}">
+<html lang="{{ html_lang|default('en') }}" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f4ed">
+    <meta name="theme-color" content="#171820">
     <title>Tunisian Verb Conjugator</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='theme.js') }}" defer></script>
 </head>
 <body>
     <div class="page-shell">
@@ -15,7 +16,11 @@
                 <span class="brand-mark" aria-hidden="true">ت</span>
                 <span class="brand-name">Tunisian <strong>Verb Lab</strong></span>
             </a>
-            <span class="header-note">A little grammar, a lot of verbs.</span>
+            <nav class="header-nav" aria-label="Main navigation">
+                <a class="help-link" href="{{ url_for('examples') }}">Examples</a>
+                <span class="header-note">A little grammar, a lot of verbs.</span>
+                {% include "theme_picker.html" %}
+            </nav>
         </header>
 
         <main>
@@ -43,11 +48,13 @@
                             id="verb-input"
                             type="text"
                             name="verb_input"
-                            placeholder="e.g. klee"
+                            placeholder="e.g. qraa"
                             value="{{ request.form.get('verb_input', '') }}"
+                            aria-describedby="verb-input-hint"
                             autocomplete="off"
                             required
                         >
+                        <small class="field-hint" id="verb-input-hint">Arabic consonants work too (e.g. ثraa); type vowels in Latin.</small>
                     </div>
                     <div class="field">
                         <div class="field-label-row">
@@ -58,7 +65,7 @@
                             id="weakness"
                             type="text"
                             name="weakness"
-                            placeholder="e.g. ee"
+                            placeholder="e.g. a"
                             value="{{ request.form.get('weakness', '') }}"
                             autocomplete="off"
                         >
@@ -82,6 +89,7 @@
                         </div>
                         <fieldset class="arabic-display-options">
                             <legend>Arabic script</legend>
+                            <input type="hidden" name="show_arabic" value="0">
                             <label class="form-option" for="show-arabic">
                                 <input
                                     id="show-arabic"
@@ -138,7 +146,12 @@
                 </form>
 
                 {% if error %}
-                    <p class="error-message" role="alert">{{ error }}</p>
+                    <p class="error-message" role="alert">
+                        {{ error }}
+                        {% if error == "Please enter a valid verb or valid weakness." %}
+                            <a class="error-examples-link" href="{{ url_for('examples') }}">See examples</a>
+                        {% endif %}
+                    </p>
                 {% endif %}
             </section>
 

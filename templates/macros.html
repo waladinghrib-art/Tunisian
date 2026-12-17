@@ -1,4 +1,4 @@
-{% macro render_table(group, L, show_arabic, alif_maqsura) %}
+{% macro render_table(group, L, show_arabic, alif_maqsura, example_mode=false) %}
     <table class="conjugation-table">
         <caption class="visually-hidden">Tunisian verb conjugations by person and tense</caption>
         <thead>
@@ -35,10 +35,11 @@
         </thead>
         <tbody>
             {% for aspect in L %}
+                {% set aspect_index = loop.index0 %}
                 <tr{% if loop.index0 == 2 %} class="complementary-imperative"{% endif %}>
                     <th class="tense-heading" scope="row">{{ ["Past", "Non-past", "Imperative"][loop.index0] }}</th>
                     {% for conjugated_verb in aspect %}
-                        <td>
+                        <td{% if example_mode and aspect_index == 0 and loop.index0 == 2 %} class="example-base-form"{% elif example_mode %} class="example-obscured"{% endif %}>
                             {{ conjugated_verb }}
                             {% if show_arabic %}
                                 <span class="arabic-form" lang="ar" dir="rtl">{{ conjugated_verb|arabic(alif_maqsura and loop.index0 < 4) }}</span>
