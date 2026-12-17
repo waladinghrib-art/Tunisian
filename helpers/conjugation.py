@@ -146,9 +146,9 @@ def ep_generate(verb, weak):
     return p, q, r, s, t, u, v
 
 def refined(word, v):
-    #dipthong collapse
+    #diphthong collapse
     for glide in range(1,len(word)):
-        if word[glide-1] in V and word[glide] in {'w', 'y'}:
+        if word[glide-1] in {'e', 'o'} and word[glide] in {'w', 'y'}:
             if glide>1:
                 if word[glide-2]!= word[glide-1]:
                     word = word.replace(f'{word[glide-1]}w', 'ou').replace(f'{word[glide-1]}y', 'ii') 
