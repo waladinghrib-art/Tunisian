@@ -138,7 +138,7 @@ def ep_generate(verb, weak):
         if verb in f:
             r = f'ettee{verb[0]}{verb[1]}'
             s = f'ettee{verb[0]}e{verb[1]}'
-        #else: s = s[:-1]; v = v[:-1]
+        else: s = s[:-1]; v = v[:-1]
     t = pre(t)
     u = pre(u)
     v = pre(v)

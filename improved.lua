@@ -329,7 +329,7 @@ ep_generate = function(verb, weak)
     if f[verb] then
       r = format('ettee{a}{b}', { a = mw.ustring.sub(verb, 1, 1), b = mw.ustring.sub(verb, 2, 2) });
       s = format('ettee{a}e{b}', { a = mw.ustring.sub(verb, 1, 1), b = mw.ustring.sub(verb, 2, 2) });
-      --else s = mw.ustring.sub(s, 1, -2); v = mw.ustring.sub(v, 1, -2);
+    else s = mw.ustring.sub(s, 1, -2); v = mw.ustring.sub(v, 1, -2);
     end
   end
   t = pre(t);
