@@ -1,4 +1,5 @@
 {% macro render_table(group, L, show_arabic, alif_maqsura, example_mode=false, show_stress=false, passive=false) %}
+    {% set passive = passive or (group and group[0] == 'P') %}
     <table class="conjugation-table">
         <caption class="visually-hidden">Tunisian verb conjugations by person and tense</caption>
         <thead>
