@@ -25,3 +25,9 @@ def test_passive_stress_falls_on_ultimate():
 
 def test_active_stress_falls_on_penultimate():
     assert nfc(stress("netjmaĝ", False)) == nfc("nétjmaĝ")
+
+
+def test_onsetless_and_onset_syllables_weigh_the_same():
+    # (C)VC-CVC: both syllables are equally heavy, so the penultimate is stressed
+    assert nfc(stress("ekteb", False)) == nfc("ékteb")
+    assert nfc(stress("aĝmal", False)) == nfc("áĝmal")
