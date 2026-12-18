@@ -1,5 +1,7 @@
-from helpers.groups import *
-#from groups import *
+try:
+    from helpers.groups import *
+except ImportError:
+    from groups import *
 
 scale = {'V':1, 'CV':2, 'VC':3, 'CVC': 4, 'VV':5, 'CVV':6, 'VVC':7, 'CVVC':8}
 
