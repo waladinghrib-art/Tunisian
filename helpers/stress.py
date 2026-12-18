@@ -107,4 +107,3 @@ def stress(word, passive = False): #dict{pos:syll}
             else:
                 seperated.insert(ultimate+1, acute)
     return ''.join(seperated)
-print(stress('netjmaĝ', True))
