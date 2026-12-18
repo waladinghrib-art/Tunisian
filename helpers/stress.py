@@ -1,6 +1,6 @@
 from helpers.groups import *
 
-scale = {'V':1, 'CV':2, 'VC':3, 'CVC': 4, 'VV':5, 'CVV':6, 'VVC':7, 'CVVC':8}
+scale = {'V':1, 'CV':1, 'VC':2, 'CVC': 2, 'VV':3, 'CVV':3, 'VVC':4, 'CVVC':4} #theory confirmed, long voweled syllables are nasty
 
 def characterize_reduced(syllable):
     #find the vowel
