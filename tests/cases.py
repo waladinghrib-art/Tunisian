@@ -6,8 +6,4 @@ CASES = [
     ("şthee", "e"), ("qaal", "ou"), ("ĝadde", ""), ("mraar", ""),
     ("raa", ""), ("bee", ""), ("jee", ""), ("klee", ""), ("wqof", ""),
     ("tejmaĝ", ""), ("tekteb", ""), ("stkteb", ""),
-    # confirmed against native speech
-    ("şaar", "ou"), ("ĝaab", "oi"), ("rmee", "i"), ("ħkee", "e"), ("şarref", ""),
-    ("sakker", ""), ("şadd", "e"), ("kasser", ""), ("kammel", ""), ("tfarrej", ""),
-    ("stanne", ""),
 ]

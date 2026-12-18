@@ -23,12 +23,8 @@ def characterize_reduced(syllable):
         onset = onset.replace('CC','C')
         coda = coda.replace('CC', 'C')
 
-    #a single onset consonant (or none) adds no weight: V = CV, VC = CVC, VV = CVV, VVC = CVVC
-    #extra onset consonants (clusters) still count
-    extra_onset = max(onset_count - 1, 0)
-
     #(character, total_consonant, coda) per syllable
-    return scale['C' + coda], extra_onset + coda_count, coda_count
+    return scale[onset+coda], onset_count+coda_count, coda_count
 
 #tbayyett -> tbay-yett
 #tbay-yet
