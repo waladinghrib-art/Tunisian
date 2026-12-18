@@ -1,5 +1,5 @@
-#from helpers.groups import *
-from groups import *; from conjugation import *
+from helpers.groups import *
+#from groups import *
 scale = {'V':1, 'CV':2, 'VC':3, 'CVC': 4, 'VV':5, 'CVV':6, 'VVC':7, 'CVVC':8}
 
 def characterize_reduced(syllable):
@@ -107,4 +107,4 @@ def stress(word, passive = False): #dict{pos:syll}
             else:
                 seperated.insert(ultimate+1, acute)
     return ''.join(seperated)
-print(stress('netjmag', True))
+print(stress('netjmaĝ', True))
