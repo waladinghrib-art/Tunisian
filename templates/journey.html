@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="{{ html_lang|default('en') }}" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171820">
+    <title>Learning journey: {{ lesson.group }} | Tunisian Verb Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='theme.js') }}" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-mark" aria-hidden="true">ت</span>
+                <span class="brand-name">Tunisian <strong>Verb Lab</strong></span>
+            </a>
+            <nav class="header-nav" aria-label="Main navigation">
+                <a class="help-link" href="{{ url_for('home') }}">Conjugator</a>
+                {% include "theme_picker.html" %}
+            </nav>
+        </header>
+
+        <main class="wiki-main journey-main">
+            <article class="wiki-card journey-card">
+                <p class="eyebrow">LEARN VERB PATTERNS</p>
+                <h1>Your learning journey</h1>
+                <p class="wiki-summary">Explore seven regular stem patterns and one lesson on irregular verbs. A pattern describes a verb's sound shape and tells the conjugator how to build its stems.</p>
+
+                <nav class="journey-progress" aria-label="Journey steps">
+                    <div class="journey-progress-label">
+                        <span>Step {{ step }} of {{ lessons|length }}</span>
+                        <span>{{ lesson.group }}</span>
+                    </div>
+                    <progress
+                        class="journey-progress-track"
+                        aria-label="Learning journey progress"
+                        value="{{ step }}"
+                        max="{{ lessons|length }}"
+                    >{{ step }} of {{ lessons|length }}</progress>
+                    <ol>
+                        {% for item in lessons %}
+                            <li>
+                                <a
+                                    href="{{ url_for('learning_journey', step=loop.index) }}"
+                                    {% if loop.index == step %}aria-current="step"{% endif %}
+                                    aria-label="Step {{ loop.index }}: {{ item.group }}"
+                                >{{ item.group }}</a>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                </nav>
+
+                <section class="journey-lesson" aria-labelledby="lesson-title">
+                    <div class="journey-lesson-heading">
+                        <span class="group-badge">{% if lesson.group == "Irregulars" %}LESSON{% else %}GROUP{% endif %} <strong>{{ lesson.group }}</strong></span>
+                        <span class="journey-shape"><code>{{ lesson.shape }}</code></span>
+                    </div>
+                    <h2 id="lesson-title">{{ lesson.title }}</h2>
+                    <p>{{ lesson.summary }}</p>
+                    <div class="journey-rule">
+                        <strong>Weakness</strong>
+                        <p>{{ lesson.weakness }}</p>
+                    </div>
+                    {% if lesson.get("causative_note") %}
+                        <div class="journey-rule">
+                            <strong>Causative</strong>
+                            <p>{{ lesson.causative_note }}</p>
+                        </div>
+                    {% endif %}
+                    {% if lesson.get("weakness_codes", []) %}
+                        <div class="wiki-table-scroll journey-weakness-codes">
+                            <table class="wiki-table">
+                                <caption>CVVC weakness codes and stem vowels</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Weakness code</th>
+                                        <th scope="col">Past stem vowel</th>
+                                        <th scope="col">Non-past stem vowel</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for code in lesson.weakness_codes %}
+                                        <tr>
+                                            <th scope="row"><code>{{ code.code }}</code></th>
+                                            <td><code>{{ code.past_vowel }}</code></td>
+                                            <td><code>{{ code.non_past_vowel }}</code></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+                </section>
+
+                <section class="journey-examples" aria-labelledby="examples-title">
+                    <h2 id="examples-title">See it in a verb</h2>
+                    <div class="journey-example-grid">
+                        {% for example in examples %}
+                            <article class="journey-example">
+                                <div class="journey-example-heading">
+                                    <code>{{ example.spelling }}</code>
+                                    <span class="group-badge">Group <strong>{{ example.group }}</strong></span>
+                                </div>
+                                <p>Weakness <code>{{ example.weakness or "none" }}</code></p>
+                                {% if example.note %}<p>{{ example.note }}</p>{% endif %}
+                                <div class="journey-output">
+                                    <small>Non-past, 1st-person singular</small>
+                                    <code>{{ example.non_past }}</code>
+                                </div>
+                                <form method="POST" action="{{ url_for('home') }}">
+                                    <input type="hidden" name="verb_input" value="{{ example.spelling }}">
+                                    <input type="hidden" name="weakness" value="{{ example.weakness }}">
+                                    {% if example.alif_maqsura %}<input type="hidden" name="alif_maqsura" value="1">{% endif %}
+                                    <input type="hidden" name="form_action" value="active">
+                                    <button class="example-try-link" type="submit">Try this verb →</button>
+                                </form>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <p class="journey-note">Passive (P) and estimative (E) labels mark prefixes around a base pattern, rather than a separate stem pattern.</p>
+
+                <nav class="journey-navigation" aria-label="Previous and next lessons">
+                    {% if step > 1 %}
+                        <a class="secondary-button" href="{{ url_for('learning_journey', step=step - 1) }}">← Previous</a>
+                    {% else %}
+                        <span></span>
+                    {% endif %}
+                    {% if step < lessons|length %}
+                        <a class="submit-button" href="{{ url_for('learning_journey', step=step + 1) }}">Next: {{ lessons[step].group }} →</a>
+                    {% else %}
+                        <a class="submit-button" href="{{ url_for('home') }}">Finish and try a verb →</a>
+                    {% endif %}
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <span>Tunisian Verb Lab</span>
+            <span>Built for curious language learners</span>
+        </footer>
+    </div>
+</body>
+</html>

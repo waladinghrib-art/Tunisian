@@ -17,6 +17,7 @@
                 <span class="brand-name">Tunisian <strong>Verb Lab</strong></span>
             </a>
             <nav class="header-nav" aria-label="Main navigation">
+                <a class="help-link" href="{{ url_for('learning_journey_start') }}">Learning journey</a>
                 <a class="help-link" href="{{ url_for('examples') }}">Examples</a>
                 <span class="header-note">A little grammar, a lot of verbs.</span>
                 {% include "theme_picker.html" %}
@@ -42,6 +43,7 @@
                 <form method="POST" action="{{ url_for('home') }}" class="verb-form">
                     <input type="hidden" name="show_passive" value="{{ '1' if show_passive else '0' }}">
                     <input type="hidden" name="show_causative" value="{{ '1' if show_causative else '0' }}">
+                    <input type="hidden" name="show_stress" value="0">
                     <div class="field">
                         <label for="verb-input">Verb</label>
                         <input
@@ -87,8 +89,8 @@
                             </label>
                             <a class="help-link" href="{{ url_for('wiki', topic='override') }}">About override</a>
                         </div>
-                        <fieldset class="arabic-display-options">
-                            <legend>Arabic script</legend>
+                        <fieldset class="display-options">
+                            <legend>Display options</legend>
                             <input type="hidden" name="show_arabic" value="0">
                             <label class="form-option" for="show-arabic">
                                 <input
@@ -114,6 +116,19 @@
                                 <span>
                                     <strong>Use alif maqsura for singular forms</strong>
                                     <small>Change final ا to ى for 1st-, 2nd-, and 3rd-person singulars.</small>
+                                </span>
+                            </label>
+                            <label class="form-option" for="show-stress">
+                                <input
+                                    id="show-stress"
+                                    type="checkbox"
+                                    name="show_stress"
+                                    value="1"
+                                    {% if show_stress %}checked{% endif %}
+                                >
+                                <span>
+                                    <strong>Show word stress</strong>
+                                    <small>Mark the stressed syllable with a colored acute accent.</small>
                                 </span>
                             </label>
                         </fieldset>
@@ -167,7 +182,7 @@
                         {% endif %}
                     </div>
                     <div class="table-scroll">
-                        {{ render_table(group, L, show_arabic, alif_maqsura) }}
+                        {{ render_table(group, L, show_arabic, alif_maqsura, false, show_stress) }}
                     </div>
                 </section>
                 {% if passive_L or causative_L %}
@@ -182,7 +197,7 @@
                                     <a class="group-badge help-link" href="{{ url_for('wiki', topic='groups') }}">Group <strong>{{ passive_group }}</strong></a>
                                 </div>
                                 <div class="table-scroll">
-                                    {{ render_table(passive_group, passive_L, show_arabic, alif_maqsura) }}
+                                    {{ render_table(passive_group, passive_L, show_arabic, alif_maqsura, false, show_stress, true) }}
                                 </div>
                             </section>
                         {% endif %}
@@ -196,7 +211,7 @@
                                     <a class="group-badge help-link" href="{{ url_for('wiki', topic='groups') }}">Group <strong>{{ causative_group }}</strong></a>
                                 </div>
                                 <div class="table-scroll">
-                                    {{ render_table(causative_group, causative_L, show_arabic, alif_maqsura) }}
+                                    {{ render_table(causative_group, causative_L, show_arabic, alif_maqsura, false, show_stress) }}
                                 </div>
                             </section>
                         {% endif %}

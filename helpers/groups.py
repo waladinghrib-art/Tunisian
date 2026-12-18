@@ -1,34 +1,58 @@
-V=['a','e','i','o','u']
+V = ['a','e','i','o','u']
 
-C=['b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 't', 'v', 'w', 'x', 'y', 'z', 'đ', 'ğ', 'ĝ', 'ġ', 'ħ', 'ꝁ', 'ş', 'ŧ', 'ḍ', 'ṣ', 'ṭ']
+C = ['b', 'c', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 't', 'v', 'w', 'x', 'y', 'z', 'đ', 'ğ', 'ĝ', 'ġ', 'ħ', 'ꝁ', 'ş', 'ŧ', 'ḍ', 'ṣ', 'ṭ']
 
-PERSONS=["eene","enti","húe","híe","aħne","entoume","houme"]
+PERSONS = ["eene","enti","húe","híe","aħne","entoume","houme"]
 
-RAA=[['riit','riit','raa','raat','riine','riito','raaw'],['nra','tra','yra','tra','nraaw','traaw','yraaw'],['ꝁanra', 'ra', 'ꝁalyra', 'ꝁaltra', 'ꝁanraaw', 'raaw', 'ꝁalyraaw']]
+RAA = [
+    ['riit','riit','raa','raat','riine','riito','raaw'],
+    ['nra','tra','yra','tra','nraaw','traaw','yraaw'],
+    ['ꝁanra', 'ra', 'ꝁalyra', 'ꝁaltra', 'ꝁanraaw', 'raaw', 'ꝁalyraaw']
+    ]
 
-JEE=[['jiit','jiit','jee','jeet','jiine','jiito','jeew'],['nji','tji','yji','tji','njiiw','tjiiw','yjiiw'],['ꝁanji', 'iije', 'ꝁalyji', 'ꝁaltji', 'ꝁanjiiw', 'iijeew', 'ꝁalyjiiw']]
+JEE = [
+    ['jiit','jiit','jee','jeet','jiine','jiito','jeew'],
+    ['nji','tji','yji','tji','njiiw','tjiiw','yjiiw'],
+    ['ꝁanji', 'iije', 'ꝁalyji', 'ꝁaltji', 'ꝁanjiiw', 'iijeew', 'ꝁalyjiiw']
+    ]
 
-BEE=[['biit','biit','bee','beet','biine','biito','beew'],['neebe','teebe','yeebe','teebe','neebeo','teebeo','yeebeo'],['ꝁanneebe', 'eebe', 'ꝁalyeebe', 'ꝁalteebe', 'ꝁanneebeew', 'eebeew', 'ꝁalyeebeew']]
+BEE = [
+    ['biit','biit','bee','beet','biine','biito','beew'],
+    ['neebe','teebe','yeebe','teebe','neebeo','teebeo','yeebeo'],
+    ['ꝁanneebe', 'eebe', 'ꝁalyeebe', 'ꝁalteebe', 'ꝁanneebeew', 'eebeew', 'ꝁalyeebeew']
+    ]
 
-KLEE=[['kliit','kliit','klee','kleet','kliine','kliito','kleew'],['neekel','teekel','yeekel','teekel','neeklo','teeklo','yeeklo'],['ꝁanneekel', 'koul', 'ꝁalyeekel', 'ꝁalteekel', 'ꝁanneeklo', 'koulo', 'ꝁalyeeklo']]
+KLEE = [
+    ['kliit','kliit','klee','kleet','kliine','kliito','kleew'],
+    ['neekel','teekel','yeekel','teekel','neeklo','teeklo','yeeklo'],
+    ['ꝁanneekel', 'koul', 'ꝁalyeekel', 'ꝁalteekel', 'ꝁanneeklo', 'koulo', 'ꝁalyeeklo']
+    ]
 
-ꝀĐEE=[['ꝁđiit','ꝁđiit','ꝁđee','ꝁđeet','ꝁđiine','ꝁđiito','ꝁđeew'],['neeꝁeđ','teeꝁeđ','yeeꝁeđ','teeꝁeđ','neeꝁđo','teeꝁđo','yeeꝁđo'],['ꝁanneeꝁeđ', 'ꝁouđ', 'ꝁalyeeꝁeđ', 'ꝁalteeꝁeđ', 'ꝁanneeꝁđo', 'ꝁouđo', 'ꝁalyeeꝁđo']]
+ꝀĐEE = [
+    ['ꝁđiit','ꝁđiit','ꝁđee','ꝁđeet','ꝁđiine','ꝁđiito','ꝁđeew'],
+    ['neeꝁeđ','teeꝁeđ','yeeꝁeđ','teeꝁeđ','neeꝁđo','teeꝁđo','yeeꝁđo'],
+    ['ꝁanneeꝁeđ', 'ꝁouđ', 'ꝁalyeeꝁeđ', 'ꝁalteeꝁeđ', 'ꝁanneeꝁđo', 'ꝁouđo', 'ꝁalyeeꝁđo']
+    ]
 
-WQOF=[['wqoft','wqoft','wqof','woqfet','wqofne','wqofto','woqfo'],['neeqef','teeqef','yeeqef','teeqef','neeqfo','teeqfo','yeeqfo'],['ꝁanneeqef', 'eeqef', 'ꝁalyeeqef', 'ꝁalteeqef', 'ꝁanneeqfo', 'eeqfo', 'ꝁalyeeqfo']]
+WQOF = [
+    ['wqoft','wqoft','wqof','woqfet','wqofne','wqofto','woqfo'],
+    ['neeqef','teeqef','yeeqef','teeqef','neeqfo','teeqfo','yeeqfo'],
+    ['ꝁanneeqef', 'eeqef', 'ꝁalyeeqef', 'ꝁalteeqef', 'ꝁanneeqfo', 'eeqfo', 'ꝁalyeeqfo']
+    ]
 
-f={"klee":KLEE,"ꝁđee":ꝀĐEE,"raa":RAA,"jee":JEE, "wqof":WQOF, "bee":BEE}
+f = {"klee":KLEE,"ꝁđee":ꝀĐEE,"raa":RAA,"jee":JEE, "wqof":WQOF, "bee":BEE}
 
-fp={'raa':'traa', 'jee':'tjee'}
+fp = {'raa':'traa', 'jee':'tjee'}
 
-fc={'raa':'warra','jee':'jayye','klee':'wakkel','ꝁđee':'waꝁꝁeđ','wqof':'waqqef'}
+fc = {'raa':'warra','jee':'jayye','klee':'wakkel','ꝁđee':'waꝁꝁeđ','wqof':'waqqef'}
 
-g={"oa":('o','aa'),"oi":('o','ii'),'ee':('e','ee'),'ou':('o','ou'),'ei':('e','ii')}
+g = {"oa":('o','aa'),"oi":('o','ii'),'ee':('e','ee'),'ou':('o','ou'),'ei':('e','ii')}
 
-gc={"oa":'w',"oi":'y','ee':'y','ou':'w','ei':'y'}
+gc = {"oa":'w',"oi":'y','ee':'y','ou':'w','ei':'y'}
 
 irregulars = ["klee","ꝁđee","raa","bee","jee","wqof"]
 
-characterize = lambda verb : ''.join(['C' if i in C else ('V' if i in V else i) for i in verb])
+characterize = lambda verb : (''.join(['C' if i in C else ('V' if i in V else i) for i in verb])) if verb else ''
  
 def group(verb, override = False): #str -> str
 

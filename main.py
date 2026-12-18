@@ -1,16 +1,131 @@
 import os
-from flask import Flask, abort, render_template, request
+from flask import Flask, abort, redirect, render_template, request, url_for
+from markupsafe import Markup, escape
 from helpers.verbs import verb
-from helpers.conjugation import VerbFormError, causative, conjugate, number_componsate, numbers_to_letters, passive
-from helpers.groups import group as get_group
+from helpers.conjugation import VerbFormError, causative, conjugate, g, number_componsate, numbers_to_letters, passive
+from helpers.groups import group as get_group, irregulars
 from helpers.latin_to_arabic import arabic_consonants_to_latin, lattoar
+from helpers.stress import stress as add_stress
 
 app = Flask(__name__)
+
+ALIF_MAQSURA_EXAMPLES = frozenset(
+    {"nsee", "şthee", "ĝadde", "ĝadda", "bee", "mşee", "jree", "bnee"}
+)
+
+LEARNING_JOURNEY = [
+    {
+        "group": "CVCC",
+        "title": "Short vowel, two final consonants",
+        "shape": "C V C C",
+        "summary": "A four-sound pattern with the vowel between the first consonant and a final consonant pair.",
+        "weakness": "The weakness value supplies the vowel used to build the non-past stems.",
+        "causative_note": "The causative form is classified as V2.",
+        "examples": [{"spelling": "madd", "weakness": "e"}],
+    },
+    {
+        "group": "CCVC",
+        "title": "Two opening consonants",
+        "shape": "C C V C",
+        "summary": "The verb starts with two consonants and has a single vowel before its final consonant.",
+        "weakness": "When the verb's vowel is not a, the conjugator takes it from the verb and ignores this field. With a, the weakness value supplies the non-past vowel.",
+        "causative_note": "The causative form is classified as V2.",
+        "examples": [
+            {"spelling": "kteb", "weakness": ""},
+            {"spelling": "ĝmal", "weakness": "a"},
+        ],
+    },
+    {
+        "group": "CCVV",
+        "title": "Two consonants, long final vowel",
+        "shape": "C C V V · special case: C C C V V",
+        "summary": "The spelling ends in a doubled vowel; keep both vowels when entering the verb. CCCVV is a special case handled by the same stem rule.",
+        "weakness": "The weakness value is repeated in the generated stems. The exact value a selects the a-pattern; other values use the e-pattern. In CCCVV, the first two consonants combine into one thematic consonant before this rule is applied.",
+        "causative_note": "The causative form is classified as V1.",
+        "examples": [
+            {"spelling": "qraa", "weakness": "a"},
+            {"spelling": "nsee", "weakness": "e"},
+            {
+                "spelling": "şthee",
+                "weakness": "e",
+                "note": "Special case CCCVV: the opening şt is considered one consonant (cluster).",
+            },
+        ],
+    },
+    {
+        "group": "CVVC",
+        "title": "Long vowel before the final consonant",
+        "shape": "C V V C",
+        "summary": "The verb has a doubled vowel followed by a consonant.",
+        "weakness": "This group needs one of five weakness codes: oa, oi, ee, ou, or ei. Each code selects the vowel pair used in past and non-past stems.",
+        "causative_note": "The causative form is classified as V2.",
+        "examples": [{"spelling": "qaal", "weakness": "ou"}],
+    },
+    {
+        "group": "V1",
+        "title": "Longer verbs ending in consonant + vowel",
+        "shape": "… C V",
+        "summary": "For longer verbs, this group is identified by its final consonant-vowel pair.",
+        "weakness": "This pattern's stem rule does not use the weakness field.",
+        "examples": [{"spelling": "ĝadde", "weakness": ""}],
+    },
+    {
+        "group": "V2",
+        "title": "Longer verbs ending in consonant + vowel + consonant",
+        "shape": "… C V C",
+        "summary": "For longer verbs, this group is identified by its final three sounds.",
+        "weakness": "This pattern's stem rule does not use the weakness field.",
+        "examples": [
+            {
+                "causative_of": "kteb",
+                "weakness": "",
+                "note": "Causative form of kteb.",
+            }
+        ],
+    },
+    {
+        "group": "V3",
+        "title": "Longer verbs ending in two vowels + consonant",
+        "shape": "… V V C",
+        "summary": "For longer verbs, this group is identified by a doubled vowel before the final consonant.",
+        "weakness": "This pattern's stem rule does not use the weakness field.",
+        "examples": [{"spelling": "mraar", "weakness": ""}],
+    },
+    {
+        "group": "Irregulars",
+        "title": "Verbs with stored paradigms",
+        "shape": "Stored forms",
+        "summary": "These verbs use saved conjugation tables instead of the regular stem-building rules. Their group badges describe their spelling shape, but do not determine their saved forms.",
+        "weakness": "Leave weakness blank for these verbs; the conjugator looks up their stored paradigms directly.",
+        "examples": [
+            {"spelling": spelling, "weakness": ""}
+            for spelling in irregulars
+        ],
+    },
+]
 
 
 @app.template_filter("arabic")
 def arabic_script(text, alif_maqsura=False):
     return lattoar(text, alif_maqsura)
+
+
+@app.template_filter("stress")
+def stressed_transliteration(text, passive=False):
+    acute = "\u0301"
+    parts = []
+    for character in add_stress(text, passive):
+        if character == acute and parts:
+            previous = parts.pop()
+            parts.append(
+                Markup('<span class="stress-accent">')
+                + previous
+                + escape(character)
+                + Markup("</span>")
+            )
+        else:
+            parts.append(escape(character))
+    return Markup("").join(parts)
 
 
 def get_public(verb, override):
@@ -38,7 +153,7 @@ WIKI_PAGES = {
             {
                 "heading": "Other group labels",
                 "paragraphs": [
-                    "Some longer verbs are grouped by their ending shape instead: V1 ends in CV, V2 in CVC, and V3 in VVC. CCCVV is handled as a special pattern.",
+                    "Some longer verbs are grouped by their ending shape instead: V1 ends in CV, V2 in CVC, and V3 in VVC. CCCVV is a special CCVV case: its first two consonants combine as the thematic consonant before the CCVV stem rule is applied.",
                     "A leading t-/te- may be classified as a passive pattern (P), while st-/sta- may be classified as an estimative pattern (E). For example, PCCVC means a passive-prefixed form whose underlying pattern is CCVC.",
                 ],
             },
@@ -188,6 +303,58 @@ def wiki(topic):
     return render_template("wiki.html", html_lang="en", page=page)
 
 
+@app.route("/journey")
+def learning_journey_start():
+    return redirect(url_for("learning_journey", step=1))
+
+
+@app.route("/journey/<int:step>")
+def learning_journey(step):
+    if step < 1 or step > len(LEARNING_JOURNEY):
+        abort(404)
+
+    lesson = LEARNING_JOURNEY[step - 1]
+    if lesson["group"] == "CVVC":
+        lesson = {
+            **lesson,
+            "weakness_codes": [
+                {
+                    "code": code,
+                    "past_vowel": vowels[0],
+                    "non_past_vowel": vowels[1],
+                }
+                for code, vowels in g.items()
+            ],
+        }
+
+    examples = []
+    for example in lesson["examples"]:
+        spelling = (
+            causative(example["causative_of"])
+            if "causative_of" in example
+            else example["spelling"]
+        )
+        weakness = example["weakness"]
+        examples.append(
+            {
+                **example,
+                "spelling": spelling,
+                "alif_maqsura": spelling in ALIF_MAQSURA_EXAMPLES,
+                "group": get_public(spelling, False),
+                "non_past": conjugate(spelling, weakness)[1][0],
+            }
+        )
+    return render_template(
+        "journey.html",
+        html_lang="en",
+        lessons=LEARNING_JOURNEY,
+        lesson=lesson,
+        examples=examples,
+        step=step,
+        progress=step / len(LEARNING_JOURNEY) * 100,
+    )
+
+
 @app.route("/examples")
 def examples():
     def build_example(details):
@@ -198,6 +365,7 @@ def examples():
             **details,
             "forms": result.L,
             "group": get_public(spelling, False),
+            "alif_maqsura": spelling in ALIF_MAQSURA_EXAMPLES,
         }
 
     featured = build_example({
@@ -282,6 +450,7 @@ def home():
     can_causative = False
     show_arabic = True
     alif_maqsura = False
+    show_stress = True
 
     if request.method == "POST":
         raw_verb_input = request.form.get("verb_input", "").strip().lower()
@@ -291,6 +460,8 @@ def home():
         if "show_arabic" in request.form:
             show_arabic = "1" in request.form.getlist("show_arabic")
         alif_maqsura = request.form.get("alif_maqsura") == "1"
+        if "show_stress" in request.form:
+            show_stress = "1" in request.form.getlist("show_stress")
         form_action = request.form.get("form_action", "active")
         show_passive = request.form.get("show_passive") == "1"
         show_causative = request.form.get("show_causative") == "1"
@@ -343,6 +514,7 @@ def home():
         override=override,
         show_arabic=show_arabic,
         alif_maqsura=alif_maqsura,
+        show_stress=show_stress,
         show_passive=show_passive,
         show_causative=show_causative,
         passive_L=passive_L,

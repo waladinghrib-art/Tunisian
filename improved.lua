@@ -186,6 +186,99 @@ local function format(template, context)
   end));
 end
 
+------ SUBMODULE : STRESS -------
+
+scale = {['V']=1, ['CV']=2, ['VC']=3, ['CVC']= 4, ['VV']=5, ['CVV']=6, ['VVC']=7, ['CVVC']=8}
+
+
+--[[
+local function characterize_reduced(syllable)
+    --find the vowel
+    local vowel
+    for i in syllable:gmatch(".") do
+        if V[i] then
+          vowel = i
+          break
+        end
+      end
+    --onset-coda split, doesnt which side(s) the nucleus falls on
+    local found, _ = string.find(syllable, vowel)
+    local onset = mw.ustring.sub(syllable, 1, found-1)
+    local coda = mw.ustring.sub(syllable, found)
+    --characterize each
+    onset = characterize(onset)
+    coda = characterize(coda)
+    --consonant count each
+    local onset_count, coda_count = 0, 0
+
+        for i in onset:gmatch(".") do
+      if i == 'C' then
+        onset_count = onset_count + 1
+      end
+    end
+
+    for i in coda:gmatch(".") do
+      if i == 'C' then
+        coda_count = coda_count + 1
+      end
+    end
+    
+    while not string.find(onset, 'CC') or not strinf.find(coda, 'CC') do
+        onset = mw.ustring.gsub(onset, 'CC','C')
+        coda = mw.ustring.gsub(coda, 'CC', 'C')
+    end
+
+    --character, total_consonant, coda) per syllable
+    return scale[onset+coda], onset_count+coda_count, coda_count
+  end
+
+local function hyphenation(word) --str -> dict{pos:syll}
+    local aux = {}
+    for i = 1, mw.ustring.len(word) do
+      if V[mw.ustring.sub(word, i, i)] then --position of every single vowel
+      table.insert(aux, i)
+    end
+  end
+    L = {}
+    i = 1
+    while i<#aux do
+        table.insert(aux[i])
+        if aux[aux[i]+1] then
+            i+=1 #if double-vowel, record only the first one
+        i+=1
+    
+    d = {} #d = {pos : syll}
+    
+    slide = 0
+    for i in range(len(L)-1): #now that's one position
+        match L[i+1]-L[i]:
+            case 2 | 3 | 4:
+                d[L[i]] = word[slide:L[i+1]-1]
+                slide = L[i+1]-1
+            case 5:
+                d[L[i]] = word[slide:L[i+1]-2]
+                slide = L[i+1]-2
+            case 1:
+                pass
+    d[L[-1]] = word[slide:]
+    return L, d #{pos:syll}
+
+def stress(word): #dict{pos:syll}
+    L, d = hyphenation(word)
+    shape = {key:characterize_reduced(value) for key, value in d.items()}
+    seperated = list(word)
+    if len(d)>1:
+        X = sorted(d.keys())
+        ultimate = X[-1]
+        penultimate = X[-2]
+        #comapre character, if equal then consonant count, if equal then coda
+        acute = ' ́'[1]
+        if shape[penultimate]>=shape[ultimate]:
+            seperated.insert(penultimate+1, acute)
+        else:
+            seperated.insert(ultimate+1, acute)
+    return ''.join(seperated)
+  
 -------- SUBMODULE: GROUPS ---------
 local function characterize(verb)
   local character = '';

@@ -17,6 +17,7 @@
                 <span class="brand-name">Tunisian <strong>Verb Lab</strong></span>
             </a>
             <nav class="header-nav" aria-label="Main navigation">
+                <a class="help-link" href="{{ url_for('learning_journey_start') }}">Learning journey</a>
                 <a class="header-note help-link" href="{{ url_for('home') }}">Back to conjugator</a>
                 {% include "theme_picker.html" %}
             </nav>
@@ -65,6 +66,7 @@
                                     <form method="POST" action="{{ url_for('home') }}">
                                         <input type="hidden" name="verb_input" value="{{ example.spelling }}">
                                         <input type="hidden" name="weakness" value="{{ example.weakness }}">
+                                        {% if example.alif_maqsura %}<input type="hidden" name="alif_maqsura" value="1">{% endif %}
                                         <input type="hidden" name="form_action" value="active">
                                         <button class="example-try-link" type="submit">Try it →</button>
                                     </form>
@@ -117,6 +119,7 @@
                                 <form method="POST" action="{{ url_for('home') }}">
                                     <input type="hidden" name="verb_input" value="{{ example.spelling }}">
                                     <input type="hidden" name="weakness" value="">
+                                    {% if example.alif_maqsura %}<input type="hidden" name="alif_maqsura" value="1">{% endif %}
                                     <input type="hidden" name="form_action" value="active">
                                     <button class="example-try-link" type="submit">Try {{ example.spelling }} →</button>
                                 </form>
@@ -150,6 +153,7 @@
                                 <form method="POST" action="{{ url_for('home') }}">
                                     <input type="hidden" name="verb_input" value="{{ example.spelling }}">
                                     <input type="hidden" name="weakness" value="{{ example.weakness }}">
+                                    {% if example.alif_maqsura %}<input type="hidden" name="alif_maqsura" value="1">{% endif %}
                                     <input type="hidden" name="form_action" value="active">
                                     <button class="example-try-link" type="submit">Try {{ example.spelling }} →</button>
                                 </form>

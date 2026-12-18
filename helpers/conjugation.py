@@ -183,7 +183,31 @@ def refined(word, v):
 number_componsate = {'2':'ġ','3':'ĝ', '4':'đ', '5': 'ꝁ', '6': 'ŧ', '7':'ħ', '8':'ğ', '9':'ş'}
 
 def numbers_to_letters(text):
-    return ''.join(number_componsate[ch] if ch in number_componsate else ch for ch in text)
+    temp = ''
+    i = 0
+    while i < len(text):
+        if text[i] == '.' and i + 1 < len(text):
+            match text[i+1]:
+                case 't': temp += 'ṭ'
+                case 's': temp += 'ṣ'
+                case 'd': temp += 'ḍ'
+                case _: temp+=text[i:i+2]
+            i += 2
+        elif text[i] == '\\' and i + 1 < len(text):
+            match text[i+1]:
+                case 't': temp += 'ŧ'
+                case 'd': temp += 'đ'
+                case 's': temp += 'ş'
+                case 'h': temp += 'ħ'
+                case 'k': temp += 'ꝁ'
+                case 'g': temp += 'ğ'
+                case _: temp += text[i:i+2]
+            i += 2
+        else:
+            temp += text[i]
+            i += 1
+    return ''.join(number_componsate[ch] if ch in number_componsate else ch for ch in temp)
+
 
 # --------- Main Functions -----------
 
