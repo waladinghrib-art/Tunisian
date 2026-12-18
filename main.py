@@ -1,5 +1,5 @@
 import os
-from flask import Flask, abort, redirect, render_template, request, url_for
+from flask import Flask, abort, g as flask_g, redirect, render_template, request, url_for
 from markupsafe import Markup, escape
 from helpers.verbs import verb
 from helpers.conjugation import VerbFormError, causative, conjugate, g, number_componsate, numbers_to_letters, passive
@@ -112,9 +112,18 @@ def arabic_script(text, alif_maqsura=False):
 
 @app.template_filter("stress")
 def stressed_transliteration(text, passive=False):
+    try:
+        stressed_text = add_stress(text, passive)
+    except (ValueError, KeyError, IndexError) as exc:
+        flask_g.stress_error = True
+        if not getattr(flask_g, "stress_error_logged", False):
+            app.logger.warning("Could not apply stress to %r: %s", text, exc)
+            flask_g.stress_error_logged = True
+        return escape(text)
+
     acute = "\u0301"
     parts = []
-    for character in add_stress(text, passive):
+    for character in stressed_text:
         if character == acute and parts:
             previous = parts.pop()
             parts.append(
@@ -459,7 +468,7 @@ def home():
         override = request.form.get("override") == "1"
         if "show_arabic" in request.form:
             show_arabic = "1" in request.form.getlist("show_arabic")
-        alif_maqsura = request.form.get("alif_maqsura") == "1"
+        alif_maqsura = show_arabic and request.form.get("alif_maqsura") == "1"
         if "show_stress" in request.form:
             show_stress = "1" in request.form.getlist("show_stress")
         form_action = request.form.get("form_action", "active")

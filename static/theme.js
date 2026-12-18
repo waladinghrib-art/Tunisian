@@ -26,3 +26,18 @@ if (picker) {
         window.localStorage.setItem(storageKey, selectedTheme);
     });
 }
+
+const showArabic = document.querySelector("#show-arabic");
+const alifMaqsura = document.querySelector("#alif-maqsura");
+
+if (showArabic && alifMaqsura) {
+    const syncArabicOptions = () => {
+        if (!showArabic.checked) {
+            alifMaqsura.checked = false;
+        }
+        alifMaqsura.disabled = !showArabic.checked;
+    };
+
+    showArabic.addEventListener("change", syncArabicOptions);
+    syncArabicOptions();
+}

@@ -1,7 +1,7 @@
 --[[
 Author: Contributer557 (me)
 
-This was a personal work to standardize conjugation in Tunisian where Arabic verb form notations are stripped away and a new concept of "groups" or "categories" has been introduced which will account for all inherited, nativized, learned and non-adapted verbs. They are CVCC, CCVV, CCVC, CVVC, V1, V2, V3
+This was a personal work to standardize conjugation in Tunisian where Arabic verb form notations are stripped away and a new concept of "groups" or "categories" have been introduced which will account for all inherited, nativized, learned and non-adapted verbs. They are CVCC, CCVV, CCVC, CVVC, V1, V2, V3
 
 The code uses an alternative standardized spelling designed by me, of course, then converts it to Wiktionary aeb spelling and a readable version of Arabic too with repurposing tashkil for the many missing vowel sounds.
 
@@ -160,6 +160,7 @@ local valid_groups = {
   ["CCVV"] = true,
   ["CCCVV"] = true,
   ["CVVC"] = true,
+	["VCCV"] = true, --V1 miniature
   ["V1"] = true,
   ["V2"] = true,
   ["V3"] = true,
@@ -186,99 +187,6 @@ local function format(template, context)
   end));
 end
 
------- SUBMODULE : STRESS -------
-
-scale = {['V']=1, ['CV']=2, ['VC']=3, ['CVC']= 4, ['VV']=5, ['CVV']=6, ['VVC']=7, ['CVVC']=8}
-
-
---[[
-local function characterize_reduced(syllable)
-    --find the vowel
-    local vowel
-    for i in syllable:gmatch(".") do
-        if V[i] then
-          vowel = i
-          break
-        end
-      end
-    --onset-coda split, doesnt which side(s) the nucleus falls on
-    local found, _ = string.find(syllable, vowel)
-    local onset = mw.ustring.sub(syllable, 1, found-1)
-    local coda = mw.ustring.sub(syllable, found)
-    --characterize each
-    onset = characterize(onset)
-    coda = characterize(coda)
-    --consonant count each
-    local onset_count, coda_count = 0, 0
-
-        for i in onset:gmatch(".") do
-      if i == 'C' then
-        onset_count = onset_count + 1
-      end
-    end
-
-    for i in coda:gmatch(".") do
-      if i == 'C' then
-        coda_count = coda_count + 1
-      end
-    end
-    
-    while not string.find(onset, 'CC') or not strinf.find(coda, 'CC') do
-        onset = mw.ustring.gsub(onset, 'CC','C')
-        coda = mw.ustring.gsub(coda, 'CC', 'C')
-    end
-
-    --character, total_consonant, coda) per syllable
-    return scale[onset+coda], onset_count+coda_count, coda_count
-  end
-
-local function hyphenation(word) --str -> dict{pos:syll}
-    local aux = {}
-    for i = 1, mw.ustring.len(word) do
-      if V[mw.ustring.sub(word, i, i)] then --position of every single vowel
-      table.insert(aux, i)
-    end
-  end
-    L = {}
-    i = 1
-    while i<#aux do
-        table.insert(aux[i])
-        if aux[aux[i]+1] then
-            i+=1 #if double-vowel, record only the first one
-        i+=1
-    
-    d = {} #d = {pos : syll}
-    
-    slide = 0
-    for i in range(len(L)-1): #now that's one position
-        match L[i+1]-L[i]:
-            case 2 | 3 | 4:
-                d[L[i]] = word[slide:L[i+1]-1]
-                slide = L[i+1]-1
-            case 5:
-                d[L[i]] = word[slide:L[i+1]-2]
-                slide = L[i+1]-2
-            case 1:
-                pass
-    d[L[-1]] = word[slide:]
-    return L, d #{pos:syll}
-
-def stress(word): #dict{pos:syll}
-    L, d = hyphenation(word)
-    shape = {key:characterize_reduced(value) for key, value in d.items()}
-    seperated = list(word)
-    if len(d)>1:
-        X = sorted(d.keys())
-        ultimate = X[-1]
-        penultimate = X[-2]
-        #comapre character, if equal then consonant count, if equal then coda
-        acute = ' ́'[1]
-        if shape[penultimate]>=shape[ultimate]:
-            seperated.insert(penultimate+1, acute)
-        else:
-            seperated.insert(ultimate+1, acute)
-    return ''.join(seperated)
-  
 -------- SUBMODULE: GROUPS ---------
 local function characterize(verb)
   local character = '';
@@ -331,10 +239,13 @@ local function group(verb, override)
       return 'P' .. group(mw.ustring.sub(verb, 2), true);
     end
   end
-  -- regular 1 to 7 groups + CtCVV
+  -- regular 1 through 7 groups + CtCVV
   local c = characterize(verb);
   if mw.ustring.len(verb) == 4 or c == "CCCVV" then
-    return c; -- CCCVV included
+    if c == "VCCV" then
+		return 'V1' -- edde
+	end
+	return c; -- CCCVV included
   elseif mw.ustring.len(verb) > 4 then
     -- CV, CVC,VVC
     if mw.ustring.sub(c, -2) == 'CV' then
@@ -356,6 +267,7 @@ local function valid(char)
   local test = true;
   local i = 1;
   while test and i <= mw.ustring.len(char) do
+	
     test = ({ ['C'] = true, ['V'] = true })[mw.ustring.sub(char, i, i)];
     i = i + 1;
   end
@@ -422,7 +334,7 @@ ep_generate = function(verb, weak)
     if f[verb] then
       r = format('ettee{a}{b}', { a = mw.ustring.sub(verb, 1, 1), b = mw.ustring.sub(verb, 2, 2) });
       s = format('ettee{a}e{b}', { a = mw.ustring.sub(verb, 1, 1), b = mw.ustring.sub(verb, 2, 2) });
-    else s = mw.ustring.sub(s, 1, -2); v = mw.ustring.sub(v, 1, -2);
+      --else s = mw.ustring.sub(s, 1, -2); v = mw.ustring.sub(v, 1, -2);
     end
   end
   t = pre(t);
@@ -452,7 +364,7 @@ generate = function(verb, weak, override)
   local e = (C[mw.ustring.sub(verb, 1, 1)] and C[mw.ustring.sub(verb, 2, 2)]) and 'e' or '';
   if ({ ['E'] = true, ['P'] = true })[mw.ustring.sub(gr, 1, 1)] then
     p, q, r, s, t, u, v = unpack(ep_generate(verb, weak));
-  elseif mw.ustring.len(verb) == 4 or gr == "CCCVV" then
+  elseif mw.ustring.len(gr) == 4 or gr == "CCCVV" then
     if gr == "CCCVV" then
       a, k, b, c, d = mw.ustring.match(verb, ("(.)"):rep(5));
       a = a .. k;
@@ -529,7 +441,7 @@ local function refined(word, v)
 
   --dipthong collapse
   for glide = 2, mw.ustring.len(word) do
-    if ({ ['e'] = true, ['o'] = true })[mw.ustring.sub(word, glide - 1, glide - 1)] and ({ ['w'] = true, ['y'] = true })[mw.ustring.sub(word, glide, glide)] then
+    if ({['e'] = true, ['w'] = true})[mw.ustring.sub(word, glide - 1, glide - 1)] and ({ ['w'] = true, ['y'] = true })[mw.ustring.sub(word, glide, glide)] then
       if glide > 2 then
         if mw.ustring.sub(word, glide - 2, glide - 2) ~= mw.ustring.sub(word, glide - 1, glide - 1) then
           word = mw.ustring.gsub(word, (mw.ustring.sub(word, glide - 1, glide - 1) .. 'w'), 'ou');
@@ -648,8 +560,8 @@ local function estimative(verb, override)
 end
 
 ------- One last verification -------
-local function verify_verb(gr, verb, weak, override)
-  if gr == '' or not valid(characterize(verb)) then
+local function verify_verb(gr, verb)
+  if (gr == '') or (not valid(characterize(verb))) then
     return "Verb failed to be classified by submodule \"groups\"";
   elseif not valid_groups[gr] and not irregulars[verb] and not fp[verb] then
     return format("Verb {v} follows an unknown group <{gr}>", { v = verb, gr = gr });
@@ -791,7 +703,7 @@ function p.main(frame)
 
   local gr = group(verb, override);
   local actives, passives, causatives, pcausatives;
-  local ok, ok_causative = verify_verb(gr, verb, weak, override), nil;
+  local ok, ok_causative = verify_verb(gr, verb), nil;
   local causative_verb;
 
   local actives_lat, actives_ar;

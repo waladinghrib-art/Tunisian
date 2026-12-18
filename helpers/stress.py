@@ -1,5 +1,5 @@
-from helpers.groups import *
-
+#from helpers.groups import *
+from groups import *; from conjugation import *
 scale = {'V':1, 'CV':2, 'VC':3, 'CVC': 4, 'VV':5, 'CVV':6, 'VVC':7, 'CVVC':8}
 
 def characterize_reduced(syllable):
@@ -73,17 +73,18 @@ def hyphenation(word, passive): #str -> dict{pos:syll}
                         slide = L[i+1]-2
                 case 1:
                     pass
+                case _:
+                    raise ValueError
     d[L[-1]] = word[slide:]
-    return L, d #{pos:syll}
+    return L, d #[pos], {pos:syll}
 
 def stress(word, passive = False): #dict{pos:syll}
     L, d = hyphenation(word, passive)
     shape = {key:characterize_reduced(value) for key, value in d.items()}
     seperated = list(word)
     if len(d)>1:
-        X = sorted(d.keys())
-        ultimate = X[-1]
-        penultimate = X[-2]
+        ultimate = L[-1]
+        penultimate = L[-2]
         #comapre character, if equal then consonant count, if equal then coda
         acute = "\u0301"
         
@@ -99,10 +100,11 @@ def stress(word, passive = False): #dict{pos:syll}
             if shape[penultimate]>shape[ultimate]:
                 seperated.insert(penultimate+1, acute)
             elif shape[penultimate]==shape[ultimate]:
-                if passive and (word[0] == 't' or word[0:2] == 'te'):
+                if passive and penultimate == L[0]:
                     seperated.insert(ultimate+1, acute)
                 else:
                     seperated.insert(penultimate+1, acute)
             else:
                 seperated.insert(ultimate+1, acute)
     return ''.join(seperated)
+print(stress('netjmag', True))

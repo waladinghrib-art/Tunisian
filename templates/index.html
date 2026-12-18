@@ -112,6 +112,7 @@
                                     name="alif_maqsura"
                                     value="1"
                                     {% if alif_maqsura %}checked{% endif %}
+                                    {% if not show_arabic %}disabled{% endif %}
                                 >
                                 <span>
                                     <strong>Use alif maqsura for singular forms</strong>
@@ -216,6 +217,11 @@
                             </section>
                         {% endif %}
                     </div>
+                {% endif %}
+                {% if g.get('stress_error') %}
+                    <p class="error-message" role="alert">
+                        Stress could not be applied to one or more forms; they are shown without stress. Check the verb and weakness.
+                    </p>
                 {% endif %}
             {% else %}
                 <section class="empty-state" aria-label="Getting started">
