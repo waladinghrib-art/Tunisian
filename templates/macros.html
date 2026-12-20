@@ -43,7 +43,7 @@
             <td{% if example_mode and aspect_index==0 and loop.index0==2 %} class="example-base-form" {% elif
                 example_mode %} class="example-obscured" {% endif %}>
                 {% if show_stress %}
-                {% if conjugated_verb in L[2] and conjugated_verb!=L[2][1] and conjugated!=L[2][-2] %}{{
+                {% if conjugated_verb in L[2] and conjugated_verb!=L[2][1] and conjugated_verb!=L[2][-2] %}{{
                 conjugated_verb|stress(passive, True) }}
                 {% else %}{{ conjugated_verb|stress(passive) }}{% endif %}
                 {% else %}
