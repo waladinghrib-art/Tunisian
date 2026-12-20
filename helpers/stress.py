@@ -1,7 +1,5 @@
 from helpers.groups import *
 
-#new theory and the last attempt
-
 def characterize_reduced(syllable):
     #find the vowel
     vowel = syllable[0]
@@ -16,6 +14,7 @@ def characterize_reduced(syllable):
     onset = characterize(onset_letters)
     coda = characterize(coda_letters)
     #consonant count each
+    onset_count = sum(1 for i in onset if i == 'C')
     coda_count = sum(1 for i in coda if i == 'C')
 
     long_vowel = coda.startswith('VV')
@@ -29,12 +28,12 @@ def characterize_reduced(syllable):
     k = 0
     while k < len(coda_letters) and coda_letters[k] in V:
         k += 1
-    lone_t = onset_letters == 't' or 't' in coda_letters[k:]
+    lone_t = onset_letters == 't' or (len(onset_letters) <= 1 and coda_letters[k:] == 't')
 
     return weight, lone_t
 
 #efhem -> EF-hem
-#etfhem -> et-FHEM
+#etfhem -> etf-HEM
 #esthee -> esthee
 
 #tbayyett -> tbay-yett
@@ -89,12 +88,13 @@ def hyphenation(word, passive): #str -> dict{pos:syll}
     d[L[-1]] = word[slide:]
     return L, d #[pos], {pos:syll}
 
-def stress(word, passive = False): #dict{pos:syll}
+def stress(word, passive = False, hortative = False): #dict{pos:syll}
     L, d = hyphenation(word, passive)
     shape = {key:characterize_reduced(value) for key, value in d.items()}
     seperated = list(word)
     if len(d)>1:
         ultimate = L[-1]
+        penultimate = L[-2]
         acute = "\u0301"
         
         #print(shape[penultimate], shape[ultimate])
@@ -102,10 +102,9 @@ def stress(word, passive = False): #dict{pos:syll}
         
         if shape[ultimate][0] == 'superheavy':
             stressed = ultimate
+        elif passive and penultimate == L[1 if hortative else 0] and shape[penultimate][1]:
+            stressed = ultimate
         else:
-            eligible = [p for p in L[:-1] if not (passive and p == L[0] and shape[p][1])]
-            stressed = next((p for p in reversed(eligible) if shape[p][0] != 'light'), None)
-            if stressed is None:
-                stressed = L[-2] if eligible else ultimate
+            stressed = penultimate
         seperated.insert(stressed+1, acute)
     return ''.join(seperated)
