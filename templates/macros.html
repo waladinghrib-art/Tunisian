@@ -1,5 +1,6 @@
 {% macro render_table(group, L, show_arabic, alif_maqsura, example_mode=false, show_stress=false, passive=false) %}
 {% set passive = (group and group[0] == 'P') %}
+{% set hortative = False %}
 <table class="conjugation-table">
     <caption class="visually-hidden">Tunisian verb conjugations by person and tense</caption>
     <thead>
@@ -42,10 +43,8 @@
             {% for conjugated_verb in aspect %}
             <td{% if example_mode and aspect_index==0 and loop.index0==2 %} class="example-base-form" {% elif
                 example_mode %} class="example-obscured" {% endif %}>
-                {% if show_stress %}
-                {% if conjugated_verb in L[2] and conjugated_verb!=L[2][1] and conjugated_verb!=L[2][-2] %}{{
-                conjugated_verb|stress(passive, True) }}
-                {% else %}{{ conjugated_verb|stress(passive) }}{% endif %}
+                {% if conjugated_verb in L[2] and conjugated_verb!=L[2][1] and conjugated_verb!=L[2][-2]%}{% set passive = 1 %}{% endif %}
+                {% if show_stress %}{{ conjugated_verb|stress(passive) }}
                 {% else %}
                 {{ conjugated_verb }}
                 {% endif %}

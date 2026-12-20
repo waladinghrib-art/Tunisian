@@ -89,7 +89,7 @@ def hyphenation(word, passive): #str -> dict{pos:syll}
     return L, d #[pos], {pos:syll}
 
 def stress(word, passive = False, hortative = False): #dict{pos:syll}
-    hortative = hortative and passive
+    if passive ==  1: hortative = True
     L, d = hyphenation(word, passive)
     shape = {key:characterize_reduced(value) for key, value in d.items()}
     seperated = list(word)
