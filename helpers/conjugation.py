@@ -1,4 +1,4 @@
-from helpers.groups import *
+from groups import *
 
 Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['ꝁan{ep}{s}','{s}','ꝁaly{s}','ꝁalt{s}','ꝁan{ep}{r}o','{r}o','ꝁaly{r}o']]
 
@@ -127,8 +127,10 @@ def ep_generate(verb, weak):
         if prefix[-1] in V:
             if x[0] in C and x[1] in V:
                 result = prefix[:-1] + x
+            else:
+                result = prefix + x
+        else:
             result = prefix + x
-        result = prefix + x
         return result
 
     
@@ -254,3 +256,5 @@ def estimative(verb, override = False):
     gr = group(verb, override)
     a = 'a' if verb[0] in C and verb[1] in C else ''
     return 'st' + a  + verb[:-1] if gr == "CCVV" else 'st' + a  + verb
+
+print(conjugate('tekteb'))
