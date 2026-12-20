@@ -1,4 +1,4 @@
-from groups import *
+from helpers.groups import *
 
 def characterize_reduced(syllable):
     #find the vowel
