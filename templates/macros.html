@@ -1,59 +1,62 @@
 {% macro render_table(group, L, show_arabic, alif_maqsura, example_mode=false, show_stress=false, passive=false) %}
-    {% set passive = (group and group[0] == 'P') %}
-    <table class="conjugation-table">
-        <caption class="visually-hidden">Tunisian verb conjugations by person and tense</caption>
-        <thead>
-            <tr>
-                <th class="group-heading" rowspan="3" scope="col">
-                    <a href="{{ url_for('wiki', topic='groups') }}">Group {{ group }}</a>
-                </th>
-                <th colspan="4" scope="colgroup">Singular</th>
-                <th colspan="3" scope="colgroup">Plural</th>
-            </tr>
-            <tr>
-                <th scope="col">1st person</th>
-                <th scope="col">2nd person</th>
-                <th colspan="2" scope="colgroup">3rd person</th>
-                <th scope="col">1st person</th>
-                <th scope="col">2nd person</th>
-                <th scope="col">3rd person</th>
-            </tr>
-            <tr class="pronouns">
-                <th scope="col">eene</th>
-                <th scope="col">enti</th>
-                <th scope="col">
-                    <span class="gender-label">Masculine</span>
-                    <span class="pronoun-name">húe</span>
-                </th>
-                <th scope="col">
-                    <span class="gender-label">Feminine</span>
-                    <span class="pronoun-name">híe</span>
-                </th>
-                <th scope="col">aħne</th>
-                <th scope="col">entoume</th>
-                <th scope="col">houme</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for aspect in L %}
-                {% set aspect_index = loop.index0 %}
-                <tr{% if loop.index0 == 2 %} class="complementary-imperative"{% endif %}>
-                    <th class="tense-heading" scope="row">{{ ["Past", "Non-past", "Imperative"][loop.index0] }}</th>
-                    {% for conjugated_verb in aspect %}
-                        <td{% if example_mode and aspect_index == 0 and loop.index0 == 2 %} class="example-base-form"{% elif example_mode %} class="example-obscured"{% endif %}>
-                            {% if show_stress %}
-                            {%if conjugated_verb in L[2] and conjugated_verb!=L[2][1] and conjugated!=L[2][-2] %}{{ conjugated_verb|stress(passive, True) }}
-                            {%else%}{{ conjugated_verb|stress(passive) }}{%endif%}
-                            {% else %}
-                            {{ conjugated_verb }}
-                            {% endif %}
-                            {% if show_arabic %}
-                                <span class="arabic-form" lang="ar" dir="rtl">{{ conjugated_verb|arabic(alif_maqsura and loop.index0 < 4) }}</span>
-                            {% endif %}
+{% set passive = (group and group[0] == 'P') %}
+<table class="conjugation-table">
+    <caption class="visually-hidden">Tunisian verb conjugations by person and tense</caption>
+    <thead>
+        <tr>
+            <th class="group-heading" rowspan="3" scope="col">
+                <a href="{{ url_for('wiki', topic='groups') }}">Group {{ group }}</a>
+            </th>
+            <th colspan="4" scope="colgroup">Singular</th>
+            <th colspan="3" scope="colgroup">Plural</th>
+        </tr>
+        <tr>
+            <th scope="col">1st person</th>
+            <th scope="col">2nd person</th>
+            <th colspan="2" scope="colgroup">3rd person</th>
+            <th scope="col">1st person</th>
+            <th scope="col">2nd person</th>
+            <th scope="col">3rd person</th>
+        </tr>
+        <tr class="pronouns">
+            <th scope="col">eene</th>
+            <th scope="col">enti</th>
+            <th scope="col">
+                <span class="gender-label">Masculine</span>
+                <span class="pronoun-name">húe</span>
+            </th>
+            <th scope="col">
+                <span class="gender-label">Feminine</span>
+                <span class="pronoun-name">híe</span>
+            </th>
+            <th scope="col">aħne</th>
+            <th scope="col">entoume</th>
+            <th scope="col">houme</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for aspect in L %}
+        {% set aspect_index = loop.index0 %}
+        <tr{% if loop.index0==2 %} class="complementary-imperative" {% endif %}>
+            <th class="tense-heading" scope="row">{{ ["Past", "Non-past", "Imperative"][loop.index0] }}</th>
+            {% for conjugated_verb in aspect %}
+            <td{% if example_mode and aspect_index==0 and loop.index0==2 %} class="example-base-form" {% elif
+                example_mode %} class="example-obscured" {% endif %}>
+                {% if show_stress %}
+                {% if conjugated_verb in L[2] and conjugated_verb!=L[2][1] and conjugated!=L[2][-2] %}{{
+                conjugated_verb|stress(passive, True) }}
+                {% else %}{{ conjugated_verb|stress(passive) }}{% endif %}
+                {% else %}
+                {{ conjugated_verb }}
+                {% endif %}
+                {% if show_arabic %}
+                <span class="arabic-form" lang="ar" dir="rtl">{{ conjugated_verb|arabic(alif_maqsura and loop.index0 <
+                        4) }}</span>
+                        {% endif %}
                         </td>
-                    {% endfor %}
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+                        {% endfor %}
+                        </tr>
+                        {% endfor %}
+    </tbody>
+</table>
 {% endmacro %}
