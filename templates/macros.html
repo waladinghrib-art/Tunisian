@@ -41,7 +41,12 @@
                     <th class="tense-heading" scope="row">{{ ["Past", "Non-past", "Imperative"][loop.index0] }}</th>
                     {% for conjugated_verb in aspect %}
                         <td{% if example_mode and aspect_index == 0 and loop.index0 == 2 %} class="example-base-form"{% elif example_mode %} class="example-obscured"{% endif %}>
-                            {% if show_stress %}{{ conjugated_verb|stress(passive) }}{% else %}{{ conjugated_verb }}{% endif %}
+                            {% if show_stress %}
+                            {%if conjugated_verb in L[2] and conjugated_verb!=L[2][1] and conjugated!=L[2][-2] %}{{ conjugated_verb|stress(passive, True) }}
+                            {%else%}{{ conjugated_verb|stress(passive) }}{%endif%}
+                            {% else %}
+                            {{ conjugated_verb }}
+                            {% endif %}
                             {% if show_arabic %}
                                 <span class="arabic-form" lang="ar" dir="rtl">{{ conjugated_verb|arabic(alif_maqsura and loop.index0 < 4) }}</span>
                             {% endif %}
