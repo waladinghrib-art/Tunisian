@@ -1,6 +1,6 @@
 from helpers.groups import *
 
-scale = {'V':1, 'CV':1, 'VC':3, 'CVC': 2, 'VV':4, 'CVV':4, 'VVC':5, 'CVVC':5} #theory confirmed, long voweled syllables are nasty
+#new theory and the last attempt
 
 def characterize_reduced(syllable):
     #find the vowel
@@ -10,24 +10,31 @@ def characterize_reduced(syllable):
             vowel = i
             break
     #onset-coda split, doesnt which side(s) the nucleus falls on
-    onset = syllable[:syllable.find(vowel)]
-    coda = syllable[syllable.find(vowel):]
+    onset_letters = syllable[:syllable.find(vowel)]
+    coda_letters = syllable[syllable.find(vowel):]
     #characterize each
-    onset = characterize(onset)
-    coda = characterize(coda)
+    onset = characterize(onset_letters)
+    coda = characterize(coda_letters)
     #consonant count each
-    onset_count = sum(1 for i in onset if i == 'C')
     coda_count = sum(1 for i in coda if i == 'C')
-    
-    while 'CC' in onset or 'CC' in coda:
-        onset = onset.replace('CC','C')
-        coda = coda.replace('CC', 'C')
 
-    #(character, total_consonant, coda) per syllable
-    return scale[onset+coda], onset_count+coda_count, coda_count
+    long_vowel = coda.startswith('VV')
+    if (long_vowel and coda_count >= 1) or coda_count >= 2:
+        weight = 'superheavy'
+    elif long_vowel or coda_count == 1:
+        weight = 'heavy'
+    else:
+        weight = 'light'
+
+    k = 0
+    while k < len(coda_letters) and coda_letters[k] in V:
+        k += 1
+    lone_t = onset_letters == 't' or 't' in coda_letters[k:]
+
+    return weight, lone_t
 
 #efhem -> EF-hem
-#etfhem -> etf-HEM
+#etfhem -> et-FHEM
 #esthee -> esthee
 
 #tbayyett -> tbay-yett
@@ -88,26 +95,17 @@ def stress(word, passive = False): #dict{pos:syll}
     seperated = list(word)
     if len(d)>1:
         ultimate = L[-1]
-        penultimate = L[-2]
-        #comapre character, if equal then consonant count, if equal then coda
         acute = "\u0301"
         
         #print(shape[penultimate], shape[ultimate])
         #print(d.values())
         
-        if shape[ultimate][0] == shape[penultimate][0] and shape[ultimate][0] == 8:
-            if shape[penultimate]<shape[ultimate]:
-                seperated.insert(penultimate+1, acute)
-            else:
-                seperated.insert(ultimate+1, acute)
+        if shape[ultimate][0] == 'superheavy':
+            stressed = ultimate
         else:
-            if shape[penultimate]>shape[ultimate]:
-                seperated.insert(penultimate+1, acute)
-            elif shape[penultimate]==shape[ultimate]:
-                if passive and penultimate == L[0]:
-                    seperated.insert(ultimate+1, acute)
-                else:
-                    seperated.insert(penultimate+1, acute)
-            else:
-                seperated.insert(ultimate+1, acute)
+            eligible = [p for p in L[:-1] if not (passive and p == L[0] and shape[p][1])]
+            stressed = next((p for p in reversed(eligible) if shape[p][0] != 'light'), None)
+            if stressed is None:
+                stressed = L[-2] if eligible else ultimate
+        seperated.insert(stressed+1, acute)
     return ''.join(seperated)

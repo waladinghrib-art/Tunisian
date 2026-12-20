@@ -1,7 +1,4 @@
-try:
-    from helpers.groups import *
-except ImportError:
-    from groups import *
+from helpers.groups import *
 
 Common=[['{t}t','{t}t','{v}','{u}t','{p}ne','{p}to','{q}o'],['n{s}','t{s}','y{s}','t{s}','n{r}o','t{r}o','y{r}o'],['ꝁan{ep}{s}','{s}','ꝁaly{s}','ꝁalt{s}','ꝁan{ep}{r}o','{r}o','ꝁaly{r}o']]
 
@@ -129,9 +126,10 @@ def ep_generate(verb, weak):
     def pre(x):
         if prefix[-1] in V:
             if x[0] in C and x[1] in V:
-                return prefix[:-1] + x
-            return prefix + x
-        return prefix + x
+                result = prefix[:-1] + x
+            result = prefix + x
+        result = prefix + x
+        return result
 
     
     p = pre(p)
@@ -150,11 +148,16 @@ def ep_generate(verb, weak):
 
 def refined(word, v):
     #diphthong collapse
+    checks = False
     for glide in range(1,len(word)):
         if word[glide-1] in {'e', 'o'} and word[glide] in {'w', 'y'}:
             if glide>1:
                 if word[glide-2]!= word[glide-1]:
-                    word = word.replace(f'{word[glide-1]}w', 'ou').replace(f'{word[glide-1]}y', 'ii') 
+                    checks = True
+            else:
+                checks = True
+            if checks:
+                word = word.replace(f'{word[glide-1]}w', 'ou').replace(f'{word[glide-1]}y', 'ii')
     word = word.replace('eĝ', 'aĝ').replace('eħ', 'aħ')
 
     if word[-1] == 'o' and word[-2] in V:
