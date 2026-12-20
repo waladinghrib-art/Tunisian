@@ -26,6 +26,10 @@ def characterize_reduced(syllable):
     #(character, total_consonant, coda) per syllable
     return scale[onset+coda], onset_count+coda_count, coda_count
 
+#efhem -> EF-hem
+#etfhem -> etf-HEM
+#esthee -> esthee
+
 #tbayyett -> tbay-yett
 #tbay-yet
 
