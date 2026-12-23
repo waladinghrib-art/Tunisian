@@ -1,5 +1,7 @@
 Check out the final product: https://tunisian-conjugator.onrender.com/
 
+Stress is still not definitive
+
 ## Tests
 
     pip install pytest
