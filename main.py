@@ -459,7 +459,7 @@ def home():
     can_causative = False
     show_arabic = True
     alif_maqsura = False
-    show_stress = True
+    show_stress = False
 
     if request.method == "POST":
         raw_verb_input = request.form.get("verb_input", "").strip().lower()
