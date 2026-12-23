@@ -112,6 +112,11 @@ def ep_generate(verb, weak):
     # teqraa -> netqra; traa -> netra; stfeed -> nestfeed; stagref -> nestagref; glee -> stagle -> nestagle
     # tekteb -> netkteb/
     p, q, _, _, t, u, v = list(generate(verb, weak, True))
+    
+    def csp(part): #consonant-stacking principle
+        #CVCC... -> CCC... /
+        return part[:2]+part[3:]
+    
     match prefix:
         case "te" | 't': #automatically implies stem verb is CC-initial resp. CV-initial (maybe V-initial i'll investigate)
             s = "et" + verb # qraa, kteb, staad, hatt, qaal, gadde, facter
@@ -120,8 +125,11 @@ def ep_generate(verb, weak):
             s = "est" + verb # hatt, qaal, gadde, facter
             r = "est" + q
         case _:
-            s = "esta" + verb #dgaa -> sta dga, hmel -> sta hmel
-            r = "esta" + q
+            s = "esta" + p #dgaa -> sta dga, hmel -> sta hmel
+            r = "esta" + csp(p)
+            u = csp(p) + 'e'
+            q = csp(p)
+        
     
     def pre(x):
         if prefix[-1] in V:
@@ -160,10 +168,18 @@ def refined(word, v):
                 checks = True
             if checks:
                 word = word.replace(f'{word[glide-1]}w', 'ou').replace(f'{word[glide-1]}y', 'ii')
-    word = word.replace('eĝ', 'aĝ').replace('eħ', 'aħ')
-
+    
     if word[-1] == 'o' and word[-2] in V:
-        word = word[:-1] + 'w' #compative vowel + w and consonant + o
+            word = word[:-1] + 'w' #compative vowel + w and consonant + o
+    
+    #color theory
+    laryngeals = {'ħ', 'ĝ'} #front phone
+    emph_uvulars = {'q', 'ꝁ', 'ḍ', 'ṣ', 'ṭ'} #central phone
+    try:
+        if (word[-1] in laryngeals or word[-1] in emph_uvulars) and word[-2]=='e':
+            if word[-3]!='e': word = word[:-2]+'a'+word[-1]
+    except: pass
+    
         
     def fill(v):
         d = {}
@@ -199,6 +215,7 @@ def numbers_to_letters(text):
                 case 't': temp += 'ṭ'
                 case 's': temp += 'ṣ'
                 case 'd': temp += 'ḍ'
+                case 'z': temp += 'ẓ'
                 case _: temp+=text[i:i+2]
             i += 2
         elif text[i] == '\\' and i + 1 < len(text):
