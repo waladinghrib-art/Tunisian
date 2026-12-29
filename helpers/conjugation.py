@@ -176,7 +176,7 @@ def refined(word, v):
     laryngeals = {'ħ', 'ĝ'} #front phone
     emph_uvulars = {'q', 'ꝁ', 'ḍ', 'ṣ', 'ṭ'} #central phone
     try:
-        if (word[-1] in laryngeals or word[-1] in emph_uvulars) and word[-2]=='e':
+        if (word[-1] in laryngeals) and word[-2]=='e':
             if word[-3]!='e': word = word[:-2]+'a'+word[-1]
     except: pass
     
